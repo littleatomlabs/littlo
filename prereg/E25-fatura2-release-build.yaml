@@ -1,0 +1,116 @@
+# prereg/E25-fatura2-release-build.yaml — dev ship gates for the release build artefacts (merged bf16, GGUF Q8_0, GGUF
+# Q4_K_M) of the three FATURA2 adapters. Owner: train. Written 2026-12-16 before any merge, quantisation or re-score.
+# Source: experiments/E19-fatura2-g1/RELEASE-BUILD-PLAN.md D3, as ruled by the reviewer (phase2-recheck §91 delta 6:
+# merged and Q8_0 tolerances accepted; Q4_K_M changed from "reported" to a ship gate, because the Ollama default uses it);
+# lead GO for the AWS build run S3–S6 in ADR-068; confirmed as ADR-069. E25 allocated by master 2026-12-16.
+# Revised after reviewer §91 delta 7 (W6: Q4_K_M ships only with Q8_0; W7: pre-checks on a sample only, no settings
+# changes; n14: 3 docs per dev template; n15: llama.cpp server settings in each GGUF manifest), before any run.
+# n16 (reviewer §91 delta 8, wording only, before S4): a (b) failure with no configuration fault goes to the gated run as is.
+# Why a prereg: the build re-scores run on dev and write manifests; the rule that decides what ships is fixed first.
+# Why these references: the adapters' published numbers were measured on a bf16 base + LoRA in vLLM, so a merge changes the
+# model only by rounding W + BA into bf16, and quantisation changes it further; each artefact is compared with the dev run
+# that selected its adapter, at full precision.
+experiment: E25
+title: FATURA2 release build — dev ship gates for merged bf16 and GGUF (Q8_0, Q4_K_M) artefacts of the three adapters
+owner: train
+written: "2026-12-16"
+question: >-
+  Does each derived artefact (the adapter merged into its base in bf16; that merged model converted to GGUF and quantised to
+  Q8_0 and to Q4_K_M) score on the FATURA2 dev split within a fixed tolerance of the dev run that selected its adapter, so
+  that it may ship next to the adapter?
+data:
+  dataset: fatura2
+  source: "train's export data/train-e19/ (FATURA_CONTENT_SHA256 d27ad89d1cfcc2954b96fa3451122be25e6097362845fbb258ce535820e2359c); dev.jsonl sha256 251a64e8bc4c1e1ed86944409fd13998f7d14667ed30832850d5c29331cbac41"
+  split_file: >-
+    oi/data/splits/fatura_official_v1.json (sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32);
+    dev 7 templates / 1,400 docs. Only the dev split is read.
+  dedup: "as E19/E21: dedup_v1 finds 0 exact and 0 near duplicates across splits; no de-dup column"
+  test_access: "none: no test document is exported, staged or read in E25"
+metric:
+  name: f1_fatura_v1
+  scorer: "oi.train.score_fatura.score_dir on all 1,400 dev docs"
+  ci: "reported as in E19 (template t-interval df 6; document and template bootstrap); the gates use point estimates"
+seeds: [44, 43]   # no training in E25; the adapters' seeds: A-v1-f 44, granite-stack-d 44, e22-phi4-stack-d 43
+models:
+  - a-v1-f-merged-bf16
+  - a-v1-f-gguf-q8_0
+  - a-v1-f-gguf-q4_k_m
+  - granite-stack-d-merged-bf16
+  - granite-stack-d-gguf-q8_0
+  - granite-stack-d-gguf-q4_k_m
+  - e22-phi4-stack-d-merged-bf16
+  - e22-phi4-stack-d-gguf-q8_0
+  - e22-phi4-stack-d-gguf-q4_k_m
+references:
+  # the selecting dev manifest of each adapter, full precision (not the rounded values in the plan or cards)
+  a-v1-f: {manifest: runs/manifests/E19-train-e19-a-g1-s44-dev-20261211-1801.json, dev_f1: 0.985395666322724}
+  granite-stack-d: {manifest: runs/manifests/E21-loop-e21-granite-stack-s44-dev-20261212-1528.json, dev_f1: 0.9999206286213191}
+  e22-phi4-stack-d: {manifest: runs/manifests/E22-loop-e22-phi4-stack-s43-dev-20261213-1209.json, dev_f1: 0.9840463528851496}
+build:
+  merge: >-
+    base at the pinned revision in bf16 + the shipped adapter (its files re-hashed against CHECKSUMS first; stop on any
+    mismatch) -> peft merge_and_unload() -> save_pretrained(safe_serialization=True); tokenizer files and chat template copied
+    unchanged. Library versions pinned in RELEASE-BUILD-PLAN S0 and recorded in docs/06 before use.
+  gguf: >-
+    the merged model -> llama.cpp convert_hf_to_gguf.py -> llama-quantize Q8_0 and Q4_K_M. llama.cpp release tag pinned in
+    S0 and recorded in docs/06 before use; the tag is written into every GGUF manifest. A base the pinned llama.cpp does not
+    support (S1) gets no GGUF; its card says so.
+  serving:
+    merged: "vLLM 0.34.0, bf16, offline batch, the measured serving_ref_v1 settings (REPRODUCE §5), greedy, max_new_tokens 1024"
+    gguf: >-
+      llama.cpp server, greedy (temperature 0), n_ctx 4096, n_predict 1024, same prompts rendered by the base chat
+      template. Each GGUF manifest records the server's parallel slots, batch sizes and seed, and the llama.cpp tag.
+gates:
+  - id: E25-M
+    rule: >-
+      Per model, merged bf16: abs(dev F1 merged - references.<adapter>.dev_f1) <= 0.005. PASS: the merged weights may ship in
+      the adapter's repo. FAIL: the merged weights do not ship for that model; the adapter still does.
+  - id: E25-Q8
+    rule: >-
+      Per model, GGUF Q8_0: abs(dev F1 Q8_0 - references.<adapter>.dev_f1) <= 0.01. PASS: the Q8_0 file may ship in the
+      -GGUF repo and serve as the demo file. FAIL: no GGUF and no Q8_0 demo file for that model (the demo falls back to vLLM bf16).
+  - id: E25-Q4
+    rule: >-
+      Per model, GGUF Q4_K_M: abs(dev F1 Q4_K_M - references.<adapter>.dev_f1) <= 0.03. E25-Q4 PASS and E25-Q8 PASS:
+      the Q4_K_M file may ship and may be the Ollama default tag. Otherwise Q4_K_M does not ship, and the Ollama default is
+      the Q8_0 tag if E25-Q8 passed (no Ollama model for that model otherwise). Why Q4 needs Q8: a Q8_0 miss over 0.01
+      points to a conversion or engine fault that Q4_K_M shares.
+  - id: E25-PRE
+    rule: >-
+      Pre-checks before the gated run, per artefact, on a fixed sample only: the first 3 dev docs of each of the 7 dev
+      templates in split-file order (21 docs). (a) GGUF only: the prompt token IDs from the llama.cpp server equal the HF
+      tokenizer's on all 21 (21/21). (b) Merged and GGUF: no output on the 21 stops at the generation limit (n_predict /
+      max_new_tokens). (c) Merged and GGUF: the stop / EOS token IDs the engine uses equal the base's generation_config
+      and chat-template end token (e.g. phi-4 <|im_end|>). No F1 is computed in a pre-check. A pre-check failure is a
+      pipeline fault and may lead only to prompt, chat-template, tokenizer or stop-token configuration fixes, never to a
+      change of n_predict / max_new_tokens, sampling or quant type; fix it and re-run the check; every attempt is recorded
+      (as under ADR-042). In the gated run, an output that hits the limit is model behaviour: it is scored as it is and
+      counted under reported_not_gated. If (b) fails while (a) and (c) pass and no configuration fault is found
+      (the model itself loops on a sample doc), no allowed fix applies: the artefact goes to its gated run as it is, and
+      the sample's limit hits are recorded in its manifest. Its gate then decides on F1, which counts those outputs as
+      scored; the pre-check does not block it.
+  - id: E25-ONCE
+    rule: >-
+      One gated scoring run per artefact, each with a results-ledger row and a manifest. Once a gated score is read it is
+      final: no re-merge, re-quantisation, other quant type or settings change to get under a line. Each model is gated on
+      its own. Changing a gate after this file is committed, or a second gated run of an artefact, needs the lead ([HUMAN]).
+reported_not_gated:
+  - "identical raw outputs vs the reference dev run (count of 1,400)"
+  - "unparsable outputs (count)"
+  - "outputs that hit the generation limit in the gated run (count)"
+  - "per-template dev F1 (the seven dev templates below)"
+  - "optional engine control: a BF16/F16 GGUF scored through llama.cpp, reported only"
+publication: >-
+  Merged and GGUF READMEs quote their own dev F1, labelled dev, with the difference from the reference. Test numbers stay
+  with the adapter. The Ollama default must be a tag that passed its gate.
+slices:
+  size_rule: "reported only: every dev template has 200 docs; no slice gates in E25"
+  named:
+    - template:Template2
+    - template:Template4
+    - template:Template7
+    - template:Template12
+    - template:Template24
+    - template:Template39
+    - template:Template48
+test_condition: "none: E25 never reads the test split; the adapters' test numbers (E19, E21, E22) are not re-measured"

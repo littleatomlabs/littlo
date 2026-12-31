@@ -1,0 +1,34 @@
+{
+ "schema": "public_devcheck_v1",
+ "what": "Dev identity check before the one test pass: the adapter fetched to the test host was re-run on the dev split and compared with the dev run that selected it. Dev split only; no test data.",
+ "adapter": "granite-stack-d",
+ "release_repo": "littleatomlabs/Atomlet-Invoice-FATURA2-8B-v1.0",
+ "base": "ibm-granite/granite-4.2-8b",
+ "base_revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+ "check_run": {
+  "run_tag": "e21-granite-stack-s44-devcheck",
+  "started_utc_or_host_local": "2026-12-13T02:51:52",
+  "code_git_sha": "fda5a680cfee19a95a0c37a573a5ca2469042ae6",
+  "gpu": "NVIDIA L40S",
+  "instance_type": "g6e.xlarge",
+  "vllm": "0.34.0"
+ },
+ "reference_run": {
+  "run_tag": "e21-granite-stack-s44-dev",
+  "manifest": "runs/manifests/E21-loop-e21-granite-stack-s44-dev-20261212-1528.json"
+ },
+ "dev_export_sha256": "251a64e8bc4c1e1ed86944409fd13998f7d14667ed30832850d5c29331cbac41",
+ "n_docs": 1400,
+ "identical_raw_outputs": 1400,
+ "f1_check": 0.9999206286213191,
+ "f1_reference": 0.9999206286213191,
+ "f1_reference_equals_manifest": true,
+ "abs_diff_f1": 0.0,
+ "bar": ">= 1,390 of 1,400 raw outputs byte-identical to the reference dev run, and |F1 check - F1 reference| <= 0.002",
+ "pass": true,
+ "inputs_sha256": {
+  "check_predictions": "6cbfaef243e04d858326f3c1fa0d6f53f73181049f9808a7763593ea07227629",
+  "reference_predictions": "6cbfaef243e04d858326f3c1fa0d6f53f73181049f9808a7763593ea07227629"
+ },
+ "scorer": "oi.train.score_fatura.score_dir (f1_fatura_v1)"
+}

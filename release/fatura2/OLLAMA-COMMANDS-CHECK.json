@@ -1,0 +1,60 @@
+{
+ "schema": "ollama_commands_check_v1",
+ "about": "The run commands the cards and GGUF READMEs give, run as written on our own Q4_K_M models with a local Ollama (23 Dec 2026). Each case: a FATURA2 dev page saved as invoice.txt; the prompt file the printf line wrote must equal build_user_message(page) byte for byte, and every form's output must equal the output of /api/generate given that prompt with think false. One page per model had a line with a dollar amount and a command in backticks added; that command must not run. Dev pages only; no page text or output is kept here.",
+ "date": "2026-12-23",
+ "ollama_version": "0.40.24",
+ "ollama_binary_sha256": "fa2d4d8231ad786459e705b39893581f44ba337c455890fd4f74571622d13991",
+ "models": {
+  "littleatomlabs/littlo-invoice-fatura2-9b:q4_k_m": "1da92cfc28cee5085c8d8636d3dcdcaa05f03c3ecf65ce50cccfe04080688e3b",
+  "littleatomlabs/littlo-invoice-fatura2-8b:q4_k_m": "ed9ead19e231caaaf9971feda1f0a11411a8d1d4b7c6fd75565d50182e2fd11c",
+  "littleatomlabs/littlo-invoice-fatura2-14b:q4_k_m": "d41f327dfc256d65d68354762d7165153d5ec44dea81432f7f4f5e363a156cb9"
+ },
+ "latest_is_q4_k_m": true,
+ "commands": {
+  "prompt_file": "printf '%s\\n\\n%s' '{instruction}' \"$(cat invoice.txt)\" > prompt.txt",
+  "run": "ollama run {model} --think=false < prompt.txt",
+  "api_jq": "jq -Rs '{{model: \"{model}\", prompt: ., think: false, stream: false}}' prompt.txt | curl -s http://localhost:11434/api/generate -d @-",
+  "pipe": "printf '%s\\n\\n%s' '{instruction}' \"$(cat invoice.txt)\" | ollama run {model} --think=false"
+ },
+ "shells": {
+  "prompt_file": [
+   "bash",
+   "zsh"
+  ],
+  "run": [
+   "bash",
+   "zsh"
+  ],
+  "api_jq": [
+   "bash"
+  ],
+  "pipe": [
+   "bash"
+  ]
+ },
+ "n_cases": 9,
+ "n_prompt_file_equal_training": 9,
+ "n_all_forms_equal_api": 9,
+ "n_outputs_valid_json": 9,
+ "backtick_command_ran": false,
+ "build_from_gguf_folder": {
+  "model": "9B Q4_K_M",
+  "ollama_create_rc": 0,
+  "digest_equals_q4_k_m": true
+ },
+ "chat_template_check": {
+  "transformers": "5.22.2",
+  "call": "apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)",
+  "equals_training_prompt_text_and_ids": {
+   "Littlo-Invoice-FATURA2-9B-v1.0": true,
+   "Littlo-Invoice-FATURA2-8B-v1.0": true,
+   "Littlo-Invoice-FATURA2-14B-v1.0": true
+  },
+  "default_call_equals_training": {
+   "Littlo-Invoice-FATURA2-9B-v1.0": false,
+   "Littlo-Invoice-FATURA2-8B-v1.0": false,
+   "Littlo-Invoice-FATURA2-14B-v1.0": true
+  }
+ },
+ "pass": true
+}

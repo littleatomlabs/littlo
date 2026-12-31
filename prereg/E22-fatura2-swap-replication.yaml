@@ -1,0 +1,181 @@
+# prereg/E22-fatura2-swap-replication.yaml — E22-A (ADR-050/051): the E21 swap claim replicated on FATURA2 with the
+# ADR-048 S4 fix (R0 or P1 or P3x): granite seeds 45/46 (dev only) + microsoft/phi-4. No ZAYA arm (master 2026-12-13).
+# Owner: loop. DRAFT written 2026-12-13 before any E22 run or result, from experiments/E22-december-options/OPTIONS.md
+# [removed: quoted internal approval]
+# To be frozen on main only after the reviewer's §62 delta PASS and the code review of oi/e22. Why each choice: OPTIONS.md.
+# Code: oi/e22/slice_guard.py (S4g), oi/e22/bases.py, oi/e22/train.py (configs/e22_*.yaml), oi/e22/infer.py, oi/e22/raw.py, scripts/e22_queue.sh.
+experiment: E22
+title: E22-A base-swap replication on FATURA2 under the fixed S4 guard (granite 5 seeds; phi-4)
+owner: loop
+written: "2026-12-13"
+question: >-
+  Does E21's swap claim ("the owned recipe survives a swap to X on FATURA2") replicate (i) on granite-4.2-8b with 5 seeds
+  instead of 3 (dev only) and (ii) on a new open base X = phi-4,
+  under an S4 slice guard with measured power against whole-template losses?
+data:
+  dataset: fatura2
+  source: "as prereg/E21-fatura2-base-swap.yaml data.source (FATURA_CONTENT_SHA256 d27ad89d...)"
+  split_file: >-
+    oi/data/splits/fatura_official_v1.json (sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32);
+    train 36 templates / 7,200 docs; dev 7 / 1,400; test 7 / 1,400 (ADR-040 item 2). Unchanged from E21.
+  train_docs: "all 7,200 train docs, train's export data/train-e19/ (read-only), as E21"
+  dedup: "as E21: dedup_v1 finds 0 exact and 0 near duplicates across splits; no de-dup column"
+  test_access: "test docs are never exported or read before a guarded pass (test_condition)"
+bases:
+  - key: granite
+    id: ibm-granite/granite-4.2-8b
+    revision: a7042144125ce5ae64f89610e8289647fc000b9a
+    licence: "Apache-2.0; pre-download safety check CLEAN (safetensors only, no remote code) 2026-12-12 (E21 BASES.md)"
+    note: "E21 recipe exactly (target regex .*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)); enable_thinking=False"
+  - key: phi4
+    id: microsoft/phi-4
+    revision: 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+    licence: "MIT; pre-download safety check CLEAN (safetensors only, no remote code) 2026-12-13 (E21 BASES.md §5.1); keep the MIT copyright + permission notice with any adapter"
+    note: >-
+      Fused projections: LoRA target regex .*\.(qkv_proj|o_proj|gate_up_proj|down_proj)$ (BASES.md §5.1). Trainable
+      parameters at r32 = 111,411,200 (40 layers x (qkv 409,600 + o 327,680 + gate_up 1,310,720 + down 737,280), from
+      config.json at 2db69c1c). No thinking mode; pad <|dummy_85|>; eos <|im_end|>; context 16,384.
+not_run:
+  zaya: >-
+    Zyphra/ZAYA1.5-8B-Diffusion @78515d40 is NOT run (master 2026-12-13, option (b)). ADR-051 allowed ZAYA only if it
+    ran on the recipe with its experts adapted. The CPU meta-device check (experiments/E22-december-options/
+    zaya-d0-report.json; BASES.md §6) shows peft 0.22.0 adapts the fused experts only with lora_dropout = 0, a recipe
+    change the lead did not approve, so the condition is not met. Evidence kept; no ZAYA config, queue entry or claim.
+arms:
+  - key: granite-stack-s45 / granite-stack-s46
+    what: "E21 granite stack recipe unchanged, seeds 45 and 46 (trainable count must equal E21's 98,959,360); dev pass only. With E21's s42/s43/s44 = 5 granite seeds."
+  - key: <x>-raw-3shot (x = phi4)
+    what: "E21 raw-3shot arm unchanged (baselines' E19 3-shot protocol in X's own chat template), one dev pass per base"
+  - key: <x>-stack-s42/s43/s44 (x = phi4)
+    what: >-
+      The E21 stack recipe (QLoRA nf4, r32 / alpha 64 / dropout 0.05, AdamW lr 1e-4 cosine, warmup 5%, batch 1 x 16,
+      target-only loss, fatura_prompt_v1, max_len 2048, 3 epochs fixed, all 7,200 train docs) with ONLY the base and the
+      LoRA target set (bases.note) changed. vLLM greedy, max_model_len 4,096, max_new_tokens 1,024.
+  - key: <x>-stack-d
+    what: "the stack seed with the highest dev f1_fatura_v1 (exact tie -> lower seed); the only test candidate per base"
+hardware: "g6e.2xlarge (1x L40S, 2.242 USD/h) for training, dev and raw passes; test passes on g6e.xlarge (serving_ref_v1)"
+comparators:
+  a_on_stack: "E19's five A dev passes, pinned by sha256 exactly as prereg/E21-fatura2-base-swap.yaml comparators.a_on_stack"
+  a_v1_f_test: "A-v1-f test 0.981, $/1k 0.035 (train-R50); saved predictions, not re-run"
+  trainable_parameters: >-
+    At r32 (CPU meta-device check, which reproduces granite's real E21 adapter count): A 58,195,968 (MLP in all 32
+    layers; attention only in the 8 full-attention layers), granite 98,959,360, phi-4 111,411,200. Stated beside every swap claim: the adapters differ in size by base.
+  frontier_test: "Claude Sonnet 5.5 3-shot test $/1k 5.93 standard (baselines-R44)"
+  granite_e21: "E21 granite s42/s43/s44 dev outputs (loop-R57, R59, R66), sha256 as in experiments/E21-fatura2-base-swap/gates/gate-e21d-granite.json"
+  no_new_api_spend: true
+metric:
+  name: f1_fatura_v1
+  status: "confirmed (ADR-040 item 1); per-doc counts averaged over seeds first for multi-seed arms"
+  ci: >-
+    As E21: paired template t-interval (7 templates, df 6, t 2.447) wherever a rule needs an interval; per-template table
+    and k/7 beside; template and document bootstraps (10,000 resamples, rng 0) beside, never deciding.
+  scorer: "laptop, from saved predictions; stack via oi.train.score_fatura, raw via oi.e19.score (as E21)"
+seeds: [42, 43, 44, 45, 46]
+models:
+  - e22-granite-stack-s45
+  - e22-granite-stack-s46
+  - e22-phi4-raw-3shot
+  - e22-phi4-stack-s42
+  - e22-phi4-stack-s43
+  - e22-phi4-stack-s44
+  - e22-phi4-stack-d
+guard:
+  id: S4g (oi/e22/slice_guard.py; R0 or P1 or P3x; OPTIONS.md R2.1)
+  rule: >-
+    For each of the 15 named S4 slices s (slices.named group "s4"): diff = F1_s(X, kx seeds, seed-averaged per-doc counts)
+    - F1_s(A, ka = 5 seeds, same); s2_A = the slice's sample variance (ddof 1) of per-seed F1 over A's 5 pinned seeds.
+    R0 (E21's S4 unchanged): BLOCK if diff + 2.326 * sqrt(tvar + s2_A (1/kx + 1/ka)) < -0.02, tvar = leave-one-template-out
+    jackknife variance of the paired diff over the 7 dev templates.
+    P1: BLOCK if diff + 2.326 * sqrt(s2_A (1/kx + 1/ka)) < -0.02 AND every X seed's slice F1 < the lowest A seed's slice F1.
+    P3x (field_type slices except gst): a seed LOSES a (field x dev template) cell with >= 20 dev gold if its cell F1 <
+    0.90; BLOCK if on some cell every X seed loses it and no A seed loses it, AND diff < -0.02. The diff < -0.02 clause
+    is a policy choice (ADR-025: a block always means a slice drop above 2 points), not a calibration need.
+    S4g BLOCKS slice s if R0 or P1 or P3x blocks it.
+  calibration: >-
+    Before any E22 run, on A's 5 pinned dev passes (experiments/E22-december-options/s4-fix-calibration-v2.json, sha256
+    2fcff84f...; s4_fix_calib_v2.py 12f76839...; dev export 251a64e8...): 10 3-vs-2 splits, both directions: 0/10 splits
+    block any slice. Exact per-cell P3x false-block bound under a shared iid seed loss probability: 0.0050 (3 vs 5),
+    0.0010 (5 vs 5). 5-vs-5 (granite) is outside the calibrated set [ASSUMED]: stricter clauses, fewer false blocks.
+    A-lost cells outside gst (reviewer §62 delta D1; each lost by one A seed, so P3x cannot fire on them and only R0|P1
+    covers a loss there): field_type:buyer@Template39 (s45 0.857), field_type:date_due@Template4 (s46 0.734),
+    field_type:date_issue@Template4 (s46 0.734). Every other non-gst field x template cell with >= 20 dev gold has all
+    5 A seeds >= 0.90.
+  power: >-
+    Measured at 3-vs-5 with E21 granite / B dev seeds as carriers (same file), cells detected of 61 (granite / B carrier):
+    wrong value: whole template 58/58, half 58/58, quarter 47/54; omission: whole template 58/58, half 48/54, quarter
+    25/25 (slice drops <= 2 points are not blocked, by design, ADR-025). gst 0/3 at every size and kind.
+  disclosure: >-
+    Verbatim in every claim that uses S4g (ADR-051): "gst is not guarded against whole-template losses: A itself loses
+    every gst template on some seed". Also stated: P1 ignores X's own seed variance (its "every X seed" clause partly
+    covers it).
+gates:
+  - id: smoke_phi4
+    rule: >-
+      Before any phi-4 training seed: on one g6e.2xlarge, configs/e22_phi4_smoke.yaml (800 train docs, 1 epoch = 50
+      optimizer steps) through oi/e22/train.py; PASS iff the PEFT trainable-parameter count equals 111,411,200, each of
+      qkv_proj, o_proj, gate_up_proj, down_proj is adapted in all 40 layers (oi/e22/bases.py check_report; the run stops
+      before step 1 otherwise), and the 50 steps run without error (s/step recorded; the envelope is re-checked from it).
+      The result is runs/e22/smoke_phi4.json (`python -m oi.e22.gate smoke`), committed; scripts/e22_queue.sh refuses
+      every phi-4 stack config unless that file says "pass": true, and loop reports it to master before wave A-1.
+  - id: E22-A1 (granite, dev only)
+    rule: >-
+      granite 5 seeds (E21 s42/s43/s44 + E22 s45/s46): S2: 5-seed mean dev f1_fatura_v1 >= 0.9377 (A's 5-seed mean - 0.03),
+      point estimate; S4g at kx = 5 vs ka = 5 blocks no slice. PASS / FAIL is a dev statement only: granite's test claim
+      stays the single s44 pass (loop-R69/R70); no granite test pass in E22. Reported with the gst line verbatim and the
+      per-template gst cells beside (as E22-T).
+  - id: E22-D (new base x = phi4)
+    rule: >-
+      As E21-D with S4 replaced by S4g: S1 x-stack (3 seeds, seed-averaged counts) - raw x 3-shot, paired template t lower
+      bound > 0; S2 x-stack 3-seed mean >= 0.9377 (point; E21's false-pass band disclosed); S4g at 3 vs 5 blocks no slice.
+      PASS admits x-stack-d (gate_verdict_v1, model e22-<x>-stack-d). For E22-A1 and E22-D the gate (oi/e22/gate.py swap)
+      refuses any E22 dev dir whose <tag>-train/e22_run.json is missing or not trainable PASS (the training hooks fail
+      closed, reviewer §65 M1).
+  - id: E22-T (per new base with E22-D PASS)
+    rule: >-
+      As E21-T: S2-test x-stack-d test f1_fatura_v1 >= 0.951 (point); S3 $/1k on serving_ref_v1 (g6e.xlarge 1.861/h)
+      <= 0.593. CLAIM for x iff E22-D and S2-test and S3: "the owned recipe survives a swap to x on FATURA2: x-stack-d is
+      within 3 points of A-v1-f on test, beats raw x on dev, passes the S4 guard, at <= 1/10 of the frontier's cost",
+      with, verbatim, "gst is not guarded against whole-template losses: A itself loses every gst template on some seed"
+      (ADR-051); beside it, descriptive only: x's per-template dev gst cell F1 (Template2, 7, 48; each seed) against A's
+      5-seed range per cell (Template2 0.792-1.000, Template7 0.438-0.997, Template48 0.020-1.000). Also the guard's
+      power for both loss kinds (guard.power), the tuned-on-A disclosure, and for phi-4 "fused qkv / gate_up
+      projections; LoRA r32 on the fused modules (111 M trainable parameters vs 99 M for granite)".
+slices:
+  size_rule: "ADR-040 item 4: >= 20 dev gold fields AND >= 2 dev templates to block; P3x cells need >= 20 dev gold"
+  named:
+    # s4 (15)
+    - field_type:amount_discount
+    - field_type:amount_subtotal
+    - field_type:amount_tax
+    - field_type:amount_total
+    - field_type:buyer
+    - field_type:date_due
+    - field_type:date_issue
+    - field_type:document_id
+    - field_type:gst
+    - field_type:seller_address
+    - field_type:seller_email
+    - field_type:seller_name
+    - field_type:seller_site
+    - group:per_document
+    - group:template_constant
+    # report-only
+    - field_type:bill_to
+    - field_type:gstin
+    - layout:Template2
+    - layout:Template4
+    - layout:Template7
+    - layout:Template12
+    - layout:Template24
+    - layout:Template39
+    - layout:Template48
+cost_reporting: "instance hours x SPEND.md price record (estimate); smoke s/step re-checks the 6.5 h/seed phi-4 assumption"
+budget: "[removed: internal budget]"
+  # [removed: internal budget]
+  # [removed: internal budget]
+test_condition: >-
+  For the new base x = phi4, only if E22-D passes: x-stack-d gets ONE test pass after (1) its gate verdict file,
+  (2) the reviewer's line `RECHECK E22-D e22-<x>-stack-d PASS`, (3) master's go, (4) the test-fatura lock, (5) no earlier
+  TEST row for that model, all checked by ops/test_guard.py --task fatura with this committed, unmodified prereg, launched
+  with `oi-aws.sh run --test` (run-once) on g6e.xlarge. No granite test pass, no raw arm and no other seed ever touches
+  test. A second pass needs the lead.

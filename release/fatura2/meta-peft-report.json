@@ -1,0 +1,200 @@
+{
+ "granite": {
+  "model": "ibm-granite/granite-4.2-8b",
+  "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+  "arch": [
+   "GraniteForCausalLM"
+  ],
+  "model_type": "granite",
+  "n_layers": 40,
+  "layer0_params": [
+   "input_layernorm.weight",
+   "mlp.down_proj.weight",
+   "mlp.gate_proj.weight",
+   "mlp.up_proj.weight",
+   "post_attention_layernorm.weight",
+   "self_attn.k_proj.weight",
+   "self_attn.o_proj.weight",
+   "self_attn.q_proj.weight",
+   "self_attn.v_proj.weight"
+  ],
+  "trainable": {
+   "total": 98959360,
+   "by_path": {
+    "base_model.model.model.layers.*.self_attn.q_proj": 10485760,
+    "base_model.model.model.layers.*.self_attn.k_proj": 6553600,
+    "base_model.model.model.layers.*.self_attn.v_proj": 6553600,
+    "base_model.model.model.layers.*.self_attn.o_proj": 10485760,
+    "base_model.model.model.layers.*.mlp.gate_proj": 21626880,
+    "base_model.model.model.layers.*.mlp.up_proj": 21626880,
+    "base_model.model.model.layers.*.mlp.down_proj": 21626880
+   },
+   "layers_by_path": {
+    "base_model.model.model.layers.*.self_attn.q_proj": 40,
+    "base_model.model.model.layers.*.self_attn.k_proj": 40,
+    "base_model.model.model.layers.*.self_attn.v_proj": 40,
+    "base_model.model.model.layers.*.self_attn.o_proj": 40,
+    "base_model.model.model.layers.*.mlp.gate_proj": 40,
+    "base_model.model.model.layers.*.mlp.up_proj": 40,
+    "base_model.model.model.layers.*.mlp.down_proj": 40
+   }
+  },
+  "check": "PASS",
+  "layer0_trainable": [
+   "base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.mlp.gate_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.gate_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.mlp.up_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.up_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.self_attn.k_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.self_attn.k_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.self_attn.o_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.self_attn.o_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+  ]
+ },
+ "phi4": {
+  "model": "microsoft/phi-4",
+  "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+  "arch": [
+   "Phi3ForCausalLM"
+  ],
+  "model_type": "phi3",
+  "n_layers": 40,
+  "layer0_params": [
+   "input_layernorm.weight",
+   "mlp.down_proj.weight",
+   "mlp.gate_up_proj.weight",
+   "post_attention_layernorm.weight",
+   "self_attn.o_proj.weight",
+   "self_attn.qkv_proj.weight"
+  ],
+  "trainable": {
+   "total": 111411200,
+   "by_path": {
+    "base_model.model.model.layers.*.self_attn.o_proj": 13107200,
+    "base_model.model.model.layers.*.self_attn.qkv_proj": 16384000,
+    "base_model.model.model.layers.*.mlp.gate_up_proj": 52428800,
+    "base_model.model.model.layers.*.mlp.down_proj": 29491200
+   },
+   "layers_by_path": {
+    "base_model.model.model.layers.*.self_attn.o_proj": 40,
+    "base_model.model.model.layers.*.self_attn.qkv_proj": 40,
+    "base_model.model.model.layers.*.mlp.gate_up_proj": 40,
+    "base_model.model.model.layers.*.mlp.down_proj": 40
+   }
+  },
+  "check": "PASS",
+  "layer0_trainable": [
+   "base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.mlp.gate_up_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.gate_up_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.self_attn.o_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.self_attn.o_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.self_attn.qkv_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.self_attn.qkv_proj.lora_B.default.weight"
+  ]
+ },
+ "zaya": {
+  "model": "Zyphra/ZAYA1.5-8B-Diffusion",
+  "revision": "78515d407392a24f39c3791254ec3e149de85153",
+  "arch": [
+   "ZayaForCausalLM"
+  ],
+  "model_type": "zaya",
+  "n_layers": 40,
+  "layer0_params": [
+   "input_layernorm.weight",
+   "mlp.experts.down_proj",
+   "mlp.experts.gate_up_proj",
+   "mlp.gate.down_proj.bias",
+   "mlp.gate.down_proj.weight",
+   "mlp.gate.router_mlp.fc1.bias",
+   "mlp.gate.router_mlp.fc1.weight",
+   "mlp.gate.router_mlp.fc2.bias",
+   "mlp.gate.router_mlp.fc2.weight",
+   "mlp.gate.router_mlp.norm.weight",
+   "mlp.gate.router_mlp.out_proj.weight",
+   "post_attention_layernorm.weight",
+   "post_attention_residual_scale.hidden_states_bias",
+   "post_attention_residual_scale.hidden_states_scale",
+   "post_attention_residual_scale.residual_bias",
+   "post_attention_residual_scale.residual_scale",
+   "post_mlp_residual_scale.hidden_states_bias",
+   "post_mlp_residual_scale.hidden_states_scale",
+   "post_mlp_residual_scale.residual_bias",
+   "post_mlp_residual_scale.residual_scale",
+   "self_attn.o_proj.weight",
+   "self_attn.qk_norm.temp",
+   "self_attn.qkv_proj.conv_qk_depthwise.bias",
+   "self_attn.qkv_proj.conv_qk_depthwise.weight",
+   "self_attn.qkv_proj.conv_qk_grouped.bias",
+   "self_attn.qkv_proj.conv_qk_grouped.weight",
+   "self_attn.qkv_proj.k_proj.weight",
+   "self_attn.qkv_proj.q_proj.weight",
+   "self_attn.qkv_proj.v_proj_current.weight",
+   "self_attn.qkv_proj.v_proj_delayed.weight"
+  ],
+  "error": "ValueError: lora.ParamWrapper does not work with lora_dropout != 0."
+ },
+ "a": {
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "arch": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "model_type": "qwen3_5",
+  "n_layers": null,
+  "layer0_params": [
+   "input_layernorm.weight",
+   "linear_attn.A_log",
+   "linear_attn.conv1d.weight",
+   "linear_attn.dt_bias",
+   "linear_attn.in_proj_a.weight",
+   "linear_attn.in_proj_b.weight",
+   "linear_attn.in_proj_qkv.weight",
+   "linear_attn.in_proj_z.weight",
+   "linear_attn.norm.weight",
+   "linear_attn.out_proj.weight",
+   "mlp.down_proj.weight",
+   "mlp.gate_proj.weight",
+   "mlp.up_proj.weight",
+   "post_attention_layernorm.weight"
+  ],
+  "trainable": {
+   "total": 58195968,
+   "by_path": {
+    "base_model.model.model.layers.*.mlp.gate_proj": 16777216,
+    "base_model.model.model.layers.*.mlp.up_proj": 16777216,
+    "base_model.model.model.layers.*.mlp.down_proj": 16777216,
+    "base_model.model.model.layers.*.self_attn.q_proj": 3145728,
+    "base_model.model.model.layers.*.self_attn.k_proj": 1310720,
+    "base_model.model.model.layers.*.self_attn.v_proj": 1310720,
+    "base_model.model.model.layers.*.self_attn.o_proj": 2097152
+   },
+   "layers_by_path": {
+    "base_model.model.model.layers.*.mlp.gate_proj": 32,
+    "base_model.model.model.layers.*.mlp.up_proj": 32,
+    "base_model.model.model.layers.*.mlp.down_proj": 32,
+    "base_model.model.model.layers.*.self_attn.q_proj": 8,
+    "base_model.model.model.layers.*.self_attn.k_proj": 8,
+    "base_model.model.model.layers.*.self_attn.v_proj": 8,
+    "base_model.model.model.layers.*.self_attn.o_proj": 8
+   }
+  },
+  "check": "PASS",
+  "layer0_trainable": [
+   "base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.mlp.gate_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.gate_proj.lora_B.default.weight",
+   "base_model.model.model.layers.0.mlp.up_proj.lora_A.default.weight",
+   "base_model.model.model.layers.0.mlp.up_proj.lora_B.default.weight"
+  ]
+ }
+}

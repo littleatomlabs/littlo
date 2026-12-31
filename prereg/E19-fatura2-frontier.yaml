@@ -1,0 +1,124 @@
+# prereg/E19-fatura2-frontier.yaml — E19 frontier arms on FATURA2 (baselines, inbox 005; ADR-039, ADR-040).
+# Committed on main BEFORE any E19 frontier result (the only E19 frontier calls so far: none). Reviewer pre-reads it.
+# Why: E19-G1 (train's prereg/E19-fatura2-g1.yaml) compares A-v1-f with the best prompted frontier arm on FATURA2 test,
+# at <= 1/10 of its $/1k (ADR-040 item 7). This file fixes the frontier side: arms, prompt, shots, route, selection,
+# CIs, test passes. Like for like with A-v1-f (agreed with train 2026-12-11; experiments/E19-fatura2-frontier/PLAN.md §7).
+experiment: E19
+title: "E19 frontier arms on FATURA2: Claude Sonnet 5.5 0/3-shot (Dec 2026), Gemini 4 Hydrogen/Argon 3-shot (Jan 2027)"
+owner: baselines
+written: "2026-12-11"
+question: >-
+  How accurate, cheap and fast are prompted frontier models on FATURA2 invoices from held-out templates, with one fixed
+  prompt and one input rendering, so that E19-G1 can compare the G1 recipe's adapter (A-v1-f) against the best of them?
+data:
+  dataset: fatura2
+  source: "FATURA2 official (Zenodo 10371464, CC-BY-4.0), oi.data.fatura at main (data pinned 9a36956; content sha256 d27ad89d1cfcc2954b96fa3451122be25e6097362845fbb258ce535820e2359c)"
+  split_file: oi/data/splits/fatura_official_v1.json   # sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32 (ADR-040 item 2)
+  split_used: "dev: all 1,400 docs / 7 templates for every arm (design J: no subsample); test: 1,400 / 7, once per final arm"
+  input: "oi.data.fatura.render_text (visual rows, TAB-joined; the one rendering, identical to A-v1-f's input). No order test: there is only one rendering."
+  dedup: "none: 0 duplicates across splits (scout 006), so no de-dup column"
+metric:
+  name: f1_fatura_v1
+  version_status: "confirmed by the lead, ADR-040 item 1 (code oi/eval/fatura_metrics.py; behaviour as scout's proposal at 9a36956)"
+  scorer: "oi.e19.score: f1_fatura_v1 per doc, micro F1 pooled over docs; per-field counts; the same metric code A-v1-f is scored with"
+  parse: "parse_e11_v1 logic, shared with train: strip one leading <think> block; ```json fence rule; else first '{' to last '}'; else empty prediction (all FN)"
+  also_reported: "json_valid (strict), json_parsed; per-template F1 table; per-field F1 with n gold and n templates"
+  ci: >-
+    ADR-040 item 5: the paired TEMPLATE t-interval (df 6) is the interval wherever a rule needs one; per-template table
+    and k/7 always reported beside it. Per arm: template t-interval of the mean per-template F1 (mean +- 2.447 x SD /
+    sqrt(7)); also the template bootstrap and the document bootstrap (10,000, seed 0). Arm selection below uses point
+    estimates (no interval decides it), as ADR-028.
+  cost: >-
+    $/1k docs = measured input + output tokens (Gemini thinking billed as output) x list price read on the run date
+    (configs/e19_models.yaml, date + URL). Gate column = STANDARD list price (ADR-040 item 8); the batch-price column is
+    reported beside it from the same tokens. Each arm's own test pass sets its test $/1k; dev $/1k reported beside.
+  latency: "per call under 6 concurrent workers (API). Labelled; never merged with A-v1-f's batch-size-1 latency."
+seeds: [0]   # bootstrap seed. Gemini temperature 0; Sonnet 5.5 default sampling on both routes (no temperature parameter sent)
+models:
+  - claude-sonnet-5-5-0shot     # Claude Sonnet 5.5, 0-shot. December 2026.
+  - claude-sonnet-5-5-3shot     # Claude Sonnet 5.5, 3-shot. December 2026.
+  - gemini-4-hydrogen-3shot     # Vertex gemini-4-hydrogen, global, temperature 0, default thinking, 3-shot. January 2027 (ADR-040 item 10)
+  - gemini-4-argon-3shot        # Vertex gemini-4-argon, global, same settings. January 2027
+arms_rules: >-
+  Every arm: prompt e19_frontier_prompt_v1 (oi/prompts/e19_prompt.py: the E11 v2 structure; shared output schema
+  {"fields": {field: [values]}} with the 20 oi.data.fatura.FIELDS in order, each with a short neutral definition; one
+  rule that values are copied as printed without their printed label, with one generic example; that example,
+  "Due Date: 01-Mar-2020" -> "01-Mar-2020", is INVENTED, not taken from any FATURA2 document), no JSON mode,
+  max_output_tokens 16,384 for every arm (reviewer S4): the same as E11. Billing counts generated tokens only, so
+  the cap costs nothing unless used; Gemini's thinking counts against it (E11 Hydrogen ≈1.7–2.6k tokens per doc with
+  a longer tail), and a reply cut off at a lower cap would score as an empty prediction: a cap-made error, not a
+  model error. The longest FATURA2 train target is 301 Qwen tokens, so the answer itself never comes near the cap. Gemini runs 3-shot only (ADR-027). No prompt, shot or setting is tuned per arm on dev; an
+  infrastructure failure is re-run unchanged (resume from cache); a changed setting is a new arm key and a -v2 file.
+  The prompt differs from A-v1-f's fatura_prompt_v1 (which has no field list and no shots: the adapter learned the
+  schema); every report states this.
+route: >-
+  Claude: Bedrock first (ADR-014, ADR-040 item 10), profile global.anthropic.claude-sonnet-5-5 (control plane
+  AUTHORIZED 2026-12-11, invocation untested). A 3-doc smoke on Bedrock comes first. If it is refused (access or
+  parameter error), both Sonnet arms run on the Claude API claude-sonnet-5-5 instead, with nothing else changed; the
+  route is decided on the smoke, before any dev result, and recorded in every manifest. Same price on both routes
+  (2.00/10.00 standard). Gemini: Vertex, project <gcp-project>, location global, in January 2027 [removed: internal budget];
+  prices and model availability re-read on the run date. If either Gemini model ID is unavailable then, a -v2 file
+  says what replaces it, before any Gemini result.
+shots:
+  version: e19_shots_v1
+  rule: "TRAIN split only; rng = random.Random(20261130); 3 templates = rng.sample(sorted train templates, 3); per template rng.choice(sorted doc ids); gold labels (compact JSON) as the assistant turns"
+  ids: [Template20_Instance179, Template15_Instance167, Template36_Instance119]
+  same_for_every_3shot_arm: true
+gates:
+  - id: E19-FRONTIER-SELECT
+    rule: >-
+      Test arms are chosen on dev only, by the point estimate of f1_fatura_v1 on all 1,400 dev docs: the dev-best
+      Sonnet arm (0-shot vs 3-shot; exact tie -> lower standard $/1k) and the dev-best Gemini arm (Hydrogen vs Argon
+      3-shot; exact tie -> lower standard $/1k). The choice is written in a prereg note before any test pass. A
+      near-tie (template t-interval of the paired difference includes 0) is reported as such: the untested arm is
+      indistinguishable, not worse.
+  - id: E19-FRONTIER-FINAL-ARM
+    rule: >-
+      Baseline arm, selected on dev (as E11-FINAL-ARM): the arm won E19-FRONTIER-SELECT, its dev row is in the
+      ledger with a manifest, its config is the one above unchanged, the reviewer has rechecked it
+      (RECHECK E19-FRONTIER-FINAL-ARM <model-key> PASS), and master has said go. Not a performance gate. Verdict files:
+      experiments/E19-fatura2-frontier/gate-<model-key>.json (gate_verdict_v1).
+  - id: E19-G1-REFERENCE
+    rule: >-
+      For E19-G1 (train's prereg; ADR-040 item 7) the frontier reference is the higher TEST f1_fatura_v1 of the two
+      tested frontier arms, with that arm's test $/1k (standard column). E19 frontier reports every arm and does not
+      judge E19-G1. The Sonnet test may come before the Gemini arms exist; the reference is fixed only when both
+      frontier test numbers exist (January 2027).
+slices:
+  size_rule: "ADR-040 item 4: a slice is read only with >= 20 gold fields (field slices) or >= 20 docs (template slices) AND >= 2 templates; smaller slices are reported only. No frontier slice blocks anything."
+  named:
+    - "field:document_id"
+    - "field:date_issue"
+    - "field:date_due"
+    - "field:po_number"
+    - "field:amount_subtotal"
+    - "field:amount_discount"
+    - "field:amount_tax"
+    - "field:gst"
+    - "field:amount_total"
+    - "field:amount_due"
+    - "field:buyer"
+    - "field:bill_to"
+    - "field:ship_to"
+    - "field:seller_name"
+    - "field:seller_address"
+    - "field:seller_email"
+    - "field:seller_site"
+    - "field:gstin"
+    - "field:gstin_seller"
+    - "field:gstin_buyer"
+    - "template:each of the 7 dev templates (Template2, 4, 7, 12, 24, 39, 48) and, on test, each of the 7 test templates (per-template table)"
+budget: "[removed: internal budget]"
+  # [removed: internal budget]
+  # [removed: internal budget]
+  # [removed: internal budget]
+  # [removed: internal budget]
+  # [removed: internal budget]
+test_condition: >-
+  One pass per final arm (E19-FRONTIER-FINAL-ARM), only after the reviewer's RECHECK line and master's go, only through
+  ops/test_guard.py --task fatura with lock test-fatura held by baselines (shared with train; one holder at a time),
+  --prereg this file (or the selection note); the receipt goes into the manifest (test_guard field); the ledger row's
+  split column is exactly "test" and names the model key. Arms not selected on dev never touch test. A second pass needs
+  the lead. Test content is never read before that pass: oi/e19/run_api.py checks the receipt (task fatura, this
+  arm's model key, run tag = run slug, agent baselines) and refuses --limit BEFORE any test document is loaded
+  (oi.e11.common.check_test_receipt; reviewer TM1; tests in tests/test_e19.py).

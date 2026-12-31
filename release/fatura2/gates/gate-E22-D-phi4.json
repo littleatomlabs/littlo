@@ -1,0 +1,40 @@
+{
+ "schema": "gate_verdict_v1",
+ "experiment": "E22",
+ "gate": "E22-D",
+ "model": "e22-phi4-stack-d",
+ "verdict": "pass",
+ "rule": "prereg/E22-fatura2-swap-replication.yaml#gates.E22-D",
+ "evidence": [
+  "<project>/experiments/E22-december-options/gates/E22-D-phi4.json"
+ ],
+ "disclosures": [
+  "gst is not guarded against whole-template losses: A itself loses every gst template on some seed",
+  "the recipe was tuned on A (lr, rank, epochs: E02/E12); only the base changes",
+  "S2 is a point estimate; E21's false-pass band (prereg/E21-fatura2-base-swap.yaml): The lead accepted S2's false-pass band knowingly (P(pass) about 74% at a true mean of 0.945, 50% at 0.938, 6% at 0.920, normal model, SD 0.020)."
+ ],
+ "stack_d_seed": 43,
+ "stack_d": {
+  "run_tag": "e22-phi4-stack-s43-dev",
+  "sha256": "1b70ece1b87d385b7646336be3767e2bb8444aaa100d10d7af59aea086bfb521",
+  "adapter": "<host-home>/oi/ckpt/e22-phi4-stack-s43/adapter",
+  "s3_adapter": "s3://<private-bucket>/loop/e22-phi4-stack-s43/adapter/"
+ },
+ "inputs": {
+  "42": {
+   "run_tag": "e22-phi4-stack-s42-dev",
+   "sha256": "ac9cf26f3056b14e7f8dc11ef3f326c31a8c63df2a3e3e79fe64fe022d298811",
+   "s3_adapter": "s3://<private-bucket>/loop/e22-phi4-stack-s42/adapter/"
+  },
+  "43": {
+   "run_tag": "e22-phi4-stack-s43-dev",
+   "sha256": "1b70ece1b87d385b7646336be3767e2bb8444aaa100d10d7af59aea086bfb521",
+   "s3_adapter": "s3://<private-bucket>/loop/e22-phi4-stack-s43/adapter/"
+  },
+  "44": {
+   "run_tag": "e22-phi4-stack-s44-dev",
+   "sha256": "9b356718e90ea9f9a5f4a2ad8292db6a2ecb38c3fb30d3fd98c8215f9ba824b7",
+   "s3_adapter": "s3://<private-bucket>/loop/e22-phi4-stack-s44/adapter/"
+  }
+ }
+}

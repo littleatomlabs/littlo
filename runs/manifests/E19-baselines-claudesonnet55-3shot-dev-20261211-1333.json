@@ -1,0 +1,274 @@
+{
+  "agent": "baselines",
+  "config": {
+    "arm": "claude_sonnet55",
+    "json_mode": false,
+    "limit": null,
+    "max_output_tokens": 16384,
+    "n_docs": 1400,
+    "prompt_version": "e19_frontier_prompt_v1",
+    "shot_ids": [
+      "Template20_Instance179",
+      "Template15_Instance167",
+      "Template36_Instance119"
+    ],
+    "shot_seed": 20261130,
+    "shots": 3,
+    "shots_version": "e19_shots_v1",
+    "split": "dev",
+    "temperature": null,
+    "thinking_level": null
+  },
+  "costs": {
+    "batch_price_in_per_m": 1.0,
+    "batch_price_out_per_m": 5.0,
+    "bucket": "[removed: internal budget]",
+    "in_tokens": 2688999,
+    "out_tokens": 329574,
+    "price_in_per_m": 2.0,
+    "price_out_per_m": 10.0,
+    "price_retrieved": "2026-12-11",
+    "price_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "serving_setup": "api",
+    "usd_per_1k_docs": 6.195527142857143,
+    "usd_per_1k_docs_batch_price": 3.0977635714285716,
+    "usd_total": 8.673738
+  },
+  "data_revision": "FATURA2 official (Zenodo 10371464) content-sha256 d27ad89d1cfcc2954b96fa3451122be25e6097362845fbb258ce535820e2359c; split fatura_official_v1 sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32; input oi.data.fatura.render_text (rows)",
+  "git_sha": "60dc375a91bf731f98bf771ce8d8d9d57010aa40",
+  "hardware": {
+    "location": "",
+    "type": "API"
+  },
+  "metric_versions": {
+    "f1_fatura": "f1_fatura_v1",
+    "normalize": "norm_fatura_v1",
+    "parse": "parse_e11_v1",
+    "template_stats": "fatura_template_stats_v1"
+  },
+  "metrics": {
+    "counts": {
+      "fn": 718,
+      "fp": 720,
+      "tp": 11881
+    },
+    "f1": {
+      "ci95_doc": [
+        0.9394706647017044,
+        0.9464449134837266
+      ],
+      "ci95_template_bootstrap": [
+        0.9088873964629506,
+        0.9721774193548387
+      ],
+      "n_templates": 7,
+      "template_t": {
+        "ci95": [
+          0.9052445244216258,
+          0.986615284068938
+        ],
+        "df": 6,
+        "mean": 0.9459299042452819,
+        "n_templates": 7,
+        "t975": 2.447
+      },
+      "value": 0.942936507936508
+    },
+    "json_parsed": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "rule": "parse_e11_v1",
+      "value": 1.0
+    },
+    "json_valid": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "rule": "json_valid_v1 on think-stripped text",
+      "value": 1.0
+    },
+    "metric_status": "confirmed (ADR-040)",
+    "metric_versions": {
+      "f1_fatura": "f1_fatura_v1",
+      "normalize": "norm_fatura_v1",
+      "parse": "parse_e11_v1",
+      "template_stats": "fatura_template_stats_v1"
+    },
+    "n_docs": 1400,
+    "per_template_f1": {
+      "Template12": 0.9495,
+      "Template2": 0.9422222222222222,
+      "Template24": 0.925,
+      "Template39": 0.9778194314276788,
+      "Template4": 1.0,
+      "Template48": 0.8629856850715747,
+      "Template7": 0.9639819909954978
+    },
+    "slices_field": {
+      "amount_discount": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 600,
+        "n_templates": 3,
+        "readable": true,
+        "tp": 600
+      },
+      "amount_due": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 200,
+        "n_gold": 0,
+        "n_templates": 0,
+        "readable": false,
+        "tp": 0
+      },
+      "amount_subtotal": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1399,
+        "n_templates": 7,
+        "readable": true,
+        "tp": 1399
+      },
+      "amount_tax": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 400,
+        "n_templates": 2,
+        "readable": true,
+        "tp": 400
+      },
+      "amount_total": {
+        "f1": 0.8888888888888888,
+        "fn": 200,
+        "fp": 0,
+        "n_gold": 1000,
+        "n_templates": 5,
+        "readable": true,
+        "tp": 800
+      },
+      "bill_to": {
+        "f1": 0.43478260869565216,
+        "fn": 0,
+        "fp": 520,
+        "n_gold": 200,
+        "n_templates": 1,
+        "readable": false,
+        "tp": 200
+      },
+      "buyer": {
+        "f1": 0.7247608926673751,
+        "fn": 518,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 682
+      },
+      "date_due": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1000,
+        "n_templates": 5,
+        "readable": true,
+        "tp": 1000
+      },
+      "date_issue": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1400,
+        "n_templates": 7,
+        "readable": true,
+        "tp": 1400
+      },
+      "document_id": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "gst": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 600,
+        "n_templates": 3,
+        "readable": true,
+        "tp": 600
+      },
+      "gstin": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 200,
+        "n_templates": 1,
+        "readable": false,
+        "tp": 200
+      },
+      "seller_address": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "seller_email": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 600,
+        "n_templates": 3,
+        "readable": true,
+        "tp": 600
+      },
+      "seller_name": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "seller_site": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 400,
+        "n_templates": 2,
+        "readable": true,
+        "tp": 400
+      }
+    }
+  },
+  "models": {
+    "label": "Claude Sonnet 5.5 (Claude API, api.anthropic.com)",
+    "model_id": "claude-sonnet-5-5",
+    "provider": "anthropic"
+  },
+  "outputs": "runs/outputs/E19-baselines-claudesonnet55-3shot-dev-20261211-1333",
+  "run_id": "E19-baselines-claudesonnet55-3shot-dev-20261211-1333",
+  "timings": {
+    "latency_per_call": {
+      "n": 1400,
+      "p50_s": 2.0650195834459737,
+      "p95_s": 2.617957573244348
+    },
+    "note": "per-call latency under concurrency, API provider (not batch-size-1 hardware latency)",
+    "wall_s": 467.0630061250413,
+    "workers": 6
+  }
+}

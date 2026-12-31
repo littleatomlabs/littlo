@@ -1,0 +1,133 @@
+{
+ "schema": "e22_gate_test_v1",
+ "code_git_sha": "9a06668bd011f9d4b4fa26fe1961b649fa9d4bd4",
+ "prereg": "prereg/E22-fatura2-swap-replication.yaml#gates.E22-T",
+ "base_key": "phi4",
+ "model": "e22-phi4-stack-d",
+ "stack_d_seed": 43,
+ "inputs": {
+  "x_test": {
+   "run_tag": "e22-phi4-stack-d-test",
+   "adapter": "<host-home>/oi/ckpt/e22-phi4-stack-s43/adapter",
+   "s3_adapter": "s3://<private-bucket>/loop/e22-phi4-stack-s43/adapter/",
+   "sha256": "cccbd3d457ea548a739c70ec2c50214a02e047937f1accdf4ebe825966772d76"
+  },
+  "x_manifest": "E22-loop-e22-phi4-stack-d-test-20261213-1657",
+  "a_v1_f_test": {
+   "sha256": "772512d3ef99e2601c0ac354ab70018e1bc266c8bd0fa91e7430d847dd6f5713",
+   "manifest": "runs/manifests/E19-train-e19-a-v1-f-test-20261211-1854.json"
+  }
+ },
+ "S2_test": {
+  "x_f1": 0.9600441399604579,
+  "a_v1_f_f1": 0.9810639381452845,
+  "line": 0.951,
+  "margin": 0.009044139960457942,
+  "pass": true,
+  "beside_x_minus_a_template_t": {
+   "n_templates": 7,
+   "df": 6,
+   "t975": 2.447,
+   "mean": -0.02433711575939825,
+   "ci95": [
+    -0.06313994878342838,
+    0.014465717264631878
+   ],
+   "wins": 2,
+   "ties": 1,
+   "per_template": {
+    "Template10": {
+     "a": 1.0,
+     "b": 0.9994444444444445,
+     "diff": 0.0005555555555555314
+    },
+    "Template11": {
+     "a": 1.0,
+     "b": 1.0,
+     "diff": 0.0
+    },
+    "Template23": {
+     "a": 0.997920997920998,
+     "b": 1.0,
+     "diff": -0.0020790020790020236
+    },
+    "Template3": {
+     "a": 0.9987484355444305,
+     "b": 1.0,
+     "diff": -0.0012515644555695093
+    },
+    "Template30": {
+     "a": 0.9044657998869418,
+     "b": 1.0,
+     "diff": -0.09553420011305824
+    },
+    "Template49": {
+     "a": 0.8900343642611683,
+     "b": 0.8874687413170325,
+     "diff": 0.0025656229441358702
+    },
+    "Template50": {
+     "a": 0.9248837778321507,
+     "b": 0.9995,
+     "diff": -0.07461622216784936
+    }
+   }
+  },
+  "note_small_margin": false
+ },
+ "S3": {
+  "x_usd_per_1k": 0.042427430389950414,
+  "line": 0.593,
+  "pass": true,
+  "serving": "reference (g6e.xlarge)"
+ },
+ "verdict": "pass",
+ "claim": {
+  "holds": true,
+  "text": "the owned recipe survives a swap to x on FATURA2: x-stack-d is within 3 points of A-v1-f on test, beats raw x on dev, passes the S4 guard, at <= 1/10 of the frontier's cost",
+  "gst_line": "gst is not guarded against whole-template losses: A itself loses every gst template on some seed"
+ },
+ "beside_descriptive_only": {
+  "gst_cells_dev": {
+   "Template2": {
+    "x_seed_f1": [
+     0.997,
+     1.0,
+     1.0
+    ],
+    "a_range": [
+     0.7915407854984894,
+     1.0
+    ]
+   },
+   "Template48": {
+    "x_seed_f1": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "a_range": [
+     0.019801980198019802,
+     1.0
+    ]
+   },
+   "Template7": {
+    "x_seed_f1": [
+     0.997,
+     0.997,
+     0.997
+    ],
+    "a_range": [
+     0.4375,
+     0.9974937343358395
+    ]
+   }
+  },
+  "guard_power": "Measured at 3-vs-5 with E21 granite / B dev seeds as carriers (same file), cells detected of 61 (granite / B carrier): wrong value: whole template 58/58, half 58/58, quarter 47/54; omission: whole template 58/58, half 48/54, quarter 25/25 (slice drops <= 2 points are not blocked, by design, ADR-025). gst 0/3 at every size and kind.",
+  "tuned_on_a": "the recipe was tuned on A (lr, rank, epochs: E02/E12); only the base changes",
+  "fused_qkv": "fused qkv / gate_up projections; LoRA r32 on the fused modules (111 M trainable parameters vs 99 M for granite)",
+  "trainable_parameters": "At r32 (CPU meta-device check, which reproduces granite's real E21 adapter count): A 58,195,968 (MLP in all 32 layers; attention only in the 8 full-attention layers), granite 98,959,360, phi-4 111,411,200. Stated beside every swap claim: the adapters differ in size by base.",
+  "p1_disclosure": "P1 ignores X's own seed variance (its \"every X seed\" clause partly covers it).",
+  "e22d_s2_false_pass_band": "E22-D's S2 is a point estimate; E21's false-pass band: The lead accepted S2's false-pass band knowingly (P(pass) about 74% at a true mean of 0.945, 50% at 0.938, 6% at 0.920, normal model, SD 0.020)."
+ }
+}

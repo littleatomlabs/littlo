@@ -1,0 +1,102 @@
+{
+ "schema": "s3_adapter_correction_v1",
+ "experiment": "E19",
+ "owner": "train",
+ "written_utc": "2026-12-11T18:12:47Z",
+ "why": "scripts/e19_queue.sh (copied from e12_queue.sh) sets OI_ADAPTER_S3=s3://<bucket>/train/adapters/<tag>/<adapter>/, but nothing uploads there for E19: the adapters reach S3 only through oi.train.sft.s3_sync, which writes s3://<bucket>/<agent>/<tag>/ (sft.py s3_sync). So every E19 manifest's s3_adapter names an empty prefix. Manifests are never edited in place (master, 2026-12-04; precedent scripts/s3_adapter_correction.py): this file records the corrected prefix with evidence. No metric, prediction or score changes.",
+ "evidence_rule": "recorded prefix holds 0 objects; corrected prefix holds adapter_model.safetensors (size, ETag, LastModified given). For e19-a-g1-s44 (A-v1-f) the sha256 of each file of the S3 copy, downloaded to the laptop 2026-12-11. The host copy is gone (host A terminated 23:35 IST), so the S3 copy cannot be byte-compared with the file used in the dev pass; its LastModified (18:01:02 UTC) is 2 s before that dev pass started (infer.json started 18:01:04 UTC).",
+ "entries": [
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s42-ep1-dev-20261211-1142.json",
+   "manifest_sha256": "4e32864d35966c800af14e1e4ca3037a41f3fd1baa63536d0c92df779ffcd6d1",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s42/adapter-ep1/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s42/adapter-ep1/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "bb856a398ffcb33b0bf9bdc79a42a80c-28",
+    "last_modified": "2026-12-11T09:47:47+00:00"
+   }
+  },
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s42-ep2-dev-20261211-1145.json",
+   "manifest_sha256": "a2cb0444b929774eee9e572903cce0c5572d0215fa48026ab260bef7df4856f9",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s42/adapter-ep2/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s42/adapter-ep2/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "2765ec5b8a7ce5f4a3211e0e4bd8335f-28",
+    "last_modified": "2026-12-11T10:48:17+00:00"
+   }
+  },
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s42-ep3-dev-20261211-1148.json",
+   "manifest_sha256": "28c72d9552c6e1963a523b54f7db06e43d4639baa30ea183907f02a60e40c7b7",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s42/adapter-ep3/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s42/adapter-ep3/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "b11aeb283d0d3223a3a1d75e5b8c80d8-28",
+    "last_modified": "2026-12-11T11:42:06+00:00"
+   }
+  },
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s43-dev-20261211-1457.json",
+   "manifest_sha256": "beba9c9afc4dd2ab9a00511ee25aefc9e635c8a1a3824d72d52ff0d2045b24ae",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s43/adapter/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s43/adapter/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "7404ce1dfb3c013a5c067108a27b11b0-28",
+    "last_modified": "2026-12-11T14:57:30+00:00"
+   }
+  },
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s44-dev-20261211-1801.json",
+   "manifest_sha256": "85b830dd450741305289bb281ab8ed64000b02b5b4623ed45120d97dddb2a78b",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s44/adapter/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s44/adapter/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "8015711122f1810770106644ac81466e-28",
+    "last_modified": "2026-12-11T18:01:02+00:00"
+   },
+   "sha256_of_s3_copy": {
+    "adapter_model.safetensors": "aa72fe016f40d7b81f048886ce47a1cacdc6d847d2def66d6ca0bfafd5fc4ace",
+    "adapter_config.json": "5f756a93873372dcf86808c8ea46a19d7a91fac44b93068cfab721eff8d26997",
+    "README.md": "c31e85742f78264e185a068cc6d006c1221d2fbc35f724e7c4ca2d8352e0c9c4",
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "tokenizer_config.json": "f6fdf337c2c5f4ed8190168a772c83f5c9364d225abae63223fde372e3cfb71f"
+   }
+  },
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s45-dev-20261211-1520.json",
+   "manifest_sha256": "cc5855ff779b4d1cb2ecc63df35b3c741bc8165d3d08e8cdb537b82a0230c24d",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s45/adapter/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s45/adapter/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "edf6214f94756f66e032cebaaa3ea5c4-28",
+    "last_modified": "2026-12-11T15:20:16+00:00"
+   }
+  },
+  {
+   "manifest": "runs/manifests/E19-train-e19-a-g1-s46-dev-20261211-1516.json",
+   "manifest_sha256": "1de90ea097311346a02652bba55876e584004b7170a6ecf23c50e68a608c60d1",
+   "recorded_s3_adapter": "s3://<private-bucket>/train/adapters/e19-a-g1-s46/adapter/",
+   "recorded_prefix_objects": 0,
+   "corrected_s3_adapter": "s3://<private-bucket>/train/e19-a-g1-s46/adapter/",
+   "adapter_model.safetensors": {
+    "bytes": 232818064,
+    "etag": "6269a350b39026ab3ad401c0a87ef15d-28",
+    "last_modified": "2026-12-11T15:16:18+00:00"
+   }
+  }
+ ]
+}

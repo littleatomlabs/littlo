@@ -1,0 +1,90 @@
+{
+  "run_id": "E25-train-s7-ollama-granite-stack-d-q8_0-20261217-1057",
+  "agent": "train",
+  "experiment": "E25",
+  "kind": "ollama_check",
+  "summary": "S7: the GGUF served by Ollama gives the same output as llama.cpp on the 21 pre-check dev docs, with thinking off",
+  "pass": true,
+  "artefact": {
+    "adapter": "granite-stack-d",
+    "quant": "Q8_0",
+    "ollama_model": "littleatomlabs/atomlet-invoice-fatura2-8b:q8_0",
+    "gguf_file": "Atomlet-Invoice-FATURA2-8B-v1.0-Q8_0.gguf",
+    "gguf_sha256": "96f29b22831e0284c443e1a55b13bd9d62e13c5a755fc612063f629832498c59",
+    "modelfile_sha256": "75b7424fbc3974fcda4e3eb3c33fb5e9374c7bf2296af6f24155a492e602813b",
+    "gate_manifest": "runs/manifests/E25-train-granite-stack-d-gguf-q8_0-dev-20261216-1638.json",
+    "modelfile_tested": {
+      "path": "release/fatura2/ollama/Modelfile-8B-Q8_0",
+      "git_sha": "a0b8b9d2299118d87935afae63e31d56bc9886ee",
+      "sha256": "75b7424fbc3974fcda4e3eb3c33fb5e9374c7bf2296af6f24155a492e602813b",
+      "note": "the Modelfile S7 ran; the shipped one differs only in its NOTICE licence block until S11 re-runs S7 on the frozen Modelfiles"
+    }
+  },
+  "ollama": {
+    "version": "0.40.22",
+    "template_source": "gguf_chat_template",
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "show_details": {
+      "parent_model": "Atomlet-Invoice-FATURA2-8B-v1.0-Q8_0.gguf",
+      "format": "gguf",
+      "family": "granite",
+      "families": [
+        "granite"
+      ],
+      "parameter_size": "8.8B",
+      "quantization_level": "Q8_0",
+      "runner": "llamacpp"
+    },
+    "think": false
+  },
+  "n_docs": 21,
+  "legs": {
+    "generate": {
+      "git_sha": "1da3f7e352f5ccdf55a98d3e265108430a48cd2c",
+      "schema": "e25_ollama_check_v4",
+      "report": "s7/check-granite-stack-d-q8_0.json",
+      "report_sha256": "530af1bdef161abe5a8cbaa4fcf0d620cf4be9ec48f87810807d51e9944939c5",
+      "pass": true,
+      "pass_rule": "21 docs; templated == raw (same machine) on every doc; prompt IDs == S6 wherever context is returned",
+      "n_raw_equal": 21,
+      "prompt_ids_equal_s6": 21,
+      "n_context_returned": 21,
+      "vs_s6_cuda": {
+        "n_templated_equal_s6": 21,
+        "n_raw_equal_s6": 21
+      },
+      "started_ist": "2026-12-17 10:57",
+      "ended_ist": "2026-12-17 11:03",
+      "ended_utc": "2026-12-17T05:33:20+00:00"
+    },
+    "chat": {
+      "git_sha": "a0b8b9d2299118d87935afae63e31d56bc9886ee",
+      "schema": "e25_ollama_chatcheck_v1",
+      "report": "s7/chat-granite-stack-d-q8_0.json",
+      "report_sha256": "70aa071a01f7e99070094aa3f4b1072a4a1057745ce1e8ffa2d991ba924dbeff",
+      "pass": true,
+      "compare_report_pass": true,
+      "n_chat_equal_generate": 21,
+      "n_chat_equal_raw": 21,
+      "started_ist": "2026-12-17 11:31",
+      "ended_ist": "2026-12-17 11:34",
+      "ended_utc": "2026-12-17T06:04:14+00:00"
+    }
+  },
+  "hardware": {
+    "host": "laptop",
+    "chip": "Apple M5 Max",
+    "backend": "Metal (Ollama llamacpp runner)"
+  },
+  "costs": {
+    "usd": 0.0,
+    "note": "local run; no cloud spend"
+  },
+  "reports_note": "Both reports stay in the project's private E25 folder (per page: sha256s, lengths and equality flags of the outputs; no output text). Their sha256 is recorded here.",
+  "superseded_by": "E25-train-s7-ollama-granite-stack-d-q8_0-20261217-1338",
+  "superseded_note": "S11 (n134) re-ran both legs on the frozen Modelfiles; this run tested the pre-freeze Modelfile"
+}

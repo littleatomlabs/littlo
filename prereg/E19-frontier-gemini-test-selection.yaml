@@ -1,0 +1,49 @@
+# prereg/E19-frontier-gemini-test-selection.yaml — the Gemini test-arm choice for E19 (gate E19-FRONTIER-SELECT of
+# prereg/E19-fatura2-frontier.yaml, frozen at main c9937b5), written BEFORE any E19 Gemini test pass. It applies the frozen
+# rule to the finished dev rows; it changes no arm, prompt, shot, route or setting. Timing: December 2026 (ADR-049 moved
+# ADR-040 item 10's January timing; nothing else changed). Same form as E19-frontier-sonnet-test-selection.yaml.
+experiment: E19
+title: "E19 frontier: Gemini test arm = gemini-4-hydrogen-3shot (selected on dev)"
+owner: baselines
+written: "2026-12-13"
+question: >-
+  Which Gemini arm gets the one E19 Gemini test pass, by the frozen rule (dev point estimate of f1_fatura_v1 on all 1,400
+  dev docs; exact tie -> lower standard $/1k), with no test number seen?
+data:
+  dataset: fatura2
+  split_file: oi/data/splits/fatura_official_v1.json   # sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32
+  split_used: "selection on dev (1,400 docs, 7 templates) only; test (1,400 docs, 7 templates) once for the selected arm"
+  dedup: "none (0 duplicates; no de-dup column)"
+metric:
+  name: f1_fatura_v1
+  version_status: "confirmed (ADR-040)"
+  selection: "dev point estimate (prereg/E19-fatura2-frontier.yaml gate E19-FRONTIER-SELECT)"
+  ci: "paired template t-interval (df 6, ADR-040 item 5) reported beside; it does not decide"
+seeds: [0]
+models:
+  - gemini-4-hydrogen-3shot    # SELECTED: dev 0.968 (baselines-R45) > gemini-4-argon-3shot 0.956 (baselines-R46)
+selection_evidence: >-
+  Paired Hydrogen - Argon on the 7 dev templates: +0.014, template t-interval [-0.034, +0.062], 2 wins / 5 losses / 0 ties
+  (oi.eval.fatura_stats.paired_template_t on the two preds.jsonl; Hydrogen leads by 0.086 on Template2 and 0.091 on
+  Template4, Argon by 0.007-0.030 on the other five). Selected by the frozen rule on the dev point estimate; Argon not
+  distinguishable (a near-tie: untested, not worse). Hydrogen costs more: 14.53 vs 9.49 USD/1k standard on dev.
+not_tested: "gemini-4-argon-3shot (R46)"
+gates:
+  - id: E19-FRONTIER-FINAL-ARM
+    rule: >-
+      Baseline arm, selected on dev (prereg/E19-fatura2-frontier.yaml): dev row R45 in the ledger with its manifest
+      (code main 6484271, manifests commit 53a2bd8), config unchanged from the frozen prereg (Vertex gemini-4-hydrogen,
+      global, temperature 0, default thinking, no JSON mode, e19_frontier_prompt_v1, e19_shots_v1, max_output 16,384), the
+      reviewer's `RECHECK E19-FRONTIER-FINAL-ARM gemini-4-hydrogen-3shot PASS`, and master's go. Not a performance gate.
+      Verdict file: experiments/E19-fatura2-frontier/gate-gemini-4-hydrogen-3shot.json.
+slices:
+  size_rule: "as prereg/E19-fatura2-frontier.yaml (ADR-040 item 4: >= 20 gold fields or >= 20 docs AND >= 2 templates); all its named slices reported on test; none blocks"
+  named:
+    - "as prereg/E19-fatura2-frontier.yaml slices.named (the 20 field slices and the 7 test-template slices), unchanged"
+test_condition: >-
+  One pass, only after the reviewer's RECHECK line and master's go, only through ops/test_guard.py --task fatura
+  --model gemini-4-hydrogen-3shot --run-tag gemini4hydrogen-3shot-test --prereg prereg/E19-frontier-gemini-test-selection.yaml,
+  with lock test-fatura held by baselines; one process; the runner checks the receipt before any test doc is loaded (TM1);
+  ledger split column exactly "test".
+  [removed: internal budget]
+  A second pass needs the lead.

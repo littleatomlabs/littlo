@@ -1,0 +1,273 @@
+{
+ "schema": "e22_swap_v1",
+ "code_git_sha": "1ebea575350c1efb40d7f1e8be74901b716c32da",
+ "gate": "E22-D",
+ "base_key": "phi4",
+ "S2": {
+  "rule": "X 3-seed mean dev F1 >= 0.9377 (point estimate)",
+  "x_seed_f1": [
+   0.9838876101277879,
+   0.9840463528851496,
+   0.9840463528851496
+  ],
+  "x_mean": 0.9839934386326957,
+  "x_seed_sd": 9.165017369469156e-05,
+  "a_mean": 0.9677124848057754,
+  "line": 0.9377,
+  "margin": 0.04629343863269575,
+  "pass": true,
+  "beside_x_minus_a_template_t": {
+   "n_templates": 7,
+   "df": 6,
+   "t975": 2.447,
+   "mean": 0.015223273087420488,
+   "ci95": [
+    -0.002981024547485148,
+    0.033427570722326126
+   ],
+   "wins": 5,
+   "ties": 1,
+   "per_template": {
+    "Template12": {
+     "a": 1.0,
+     "b": 1.0,
+     "diff": 0.0
+    },
+    "Template2": {
+     "a": 0.8888888888888888,
+     "b": 0.8968888888888891,
+     "diff": -0.00800000000000023
+    },
+    "Template24": {
+     "a": 1.0,
+     "b": 0.9974293059125965,
+     "diff": 0.0025706940874035134
+    },
+    "Template39": {
+     "a": 1.0,
+     "b": 0.9926332875515046,
+     "diff": 0.007366712448495405
+    },
+    "Template4": {
+     "a": 1.0,
+     "b": 0.9657086468484026,
+     "diff": 0.03429135315159737
+    },
+    "Template48": {
+     "a": 1.0,
+     "b": 0.9555454545454545,
+     "diff": 0.044454545454545524
+    },
+    "Template7": {
+     "a": 0.9991662497915625,
+     "b": 0.9732866433216607,
+     "diff": 0.02587960646990184
+    }
+   }
+  },
+  "beside_lb_vs_minus_0_06": {
+   "lower": -0.002981024547485148,
+   "above": true
+  },
+  "claim_wording": "within 3 points of A's 5-seed mean (never 'as good as A')"
+ },
+ "S4g": {
+  "rule": "S4g = R0 | P1 | P3x (oi/e22/slice_guard.py), kx vs 5 A seeds",
+  "kx": 3,
+  "blocked": [],
+  "by_path": {
+   "R0": [],
+   "P1": [],
+   "P3x": []
+  },
+  "diff": {
+   "field_type:amount_discount": 0.00033333333333340764,
+   "field_type:amount_subtotal": 0.00014295925661178543,
+   "field_type:amount_tax": 0.13746981637089017,
+   "field_type:amount_total": 0.0019964064683569704,
+   "field_type:buyer": 0.007310553231055561,
+   "field_type:date_due": 0.008471157724889045,
+   "field_type:date_issue": 0.006036217303822977,
+   "field_type:document_id": 0.030851235664674515,
+   "field_type:gst": 0.1714497010227637,
+   "field_type:seller_address": 0.0,
+   "field_type:seller_email": 0.0,
+   "field_type:seller_name": 0.0,
+   "field_type:seller_site": 0.0004997501249375258,
+   "group:per_document": 0.02733139734684331,
+   "group:template_constant": -0.011243197394383508
+  },
+  "lost_a_cells": [
+   "field_type:gst@Template2",
+   "field_type:buyer@Template39",
+   "field_type:date_due@Template4",
+   "field_type:date_issue@Template4",
+   "field_type:gst@Template48",
+   "field_type:gst@Template7"
+  ],
+  "gst": {
+   "line": "gst is not guarded against whole-template losses: A itself loses every gst template on some seed",
+   "descriptive_only": true,
+   "cells": {
+    "Template2": {
+     "x_seed_f1": [
+      0.997,
+      1.0,
+      1.0
+     ],
+     "a_range": [
+      0.7915407854984894,
+      1.0
+     ]
+    },
+    "Template48": {
+     "x_seed_f1": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "a_range": [
+      0.019801980198019802,
+      1.0
+     ]
+    },
+    "Template7": {
+     "x_seed_f1": [
+      0.997,
+      0.997,
+      0.997
+     ],
+     "a_range": [
+      0.4375,
+      0.9974937343358395
+     ]
+    }
+   }
+  },
+  "pass": true
+ },
+ "a_checks": [
+  {
+   "seed": "s42",
+   "lines": 1400,
+   "sha256": "485fbceec4bbbe3f4ae030579b54909ba0dbf65f4e7cd40514fb5e54fd982879",
+   "f1": 0.9823058002063001,
+   "f1_equals_manifest": true,
+   "per_doc_equals_manifest": true,
+   "tp_fp_fn": [
+    12380,
+    227,
+    219
+   ]
+  },
+  {
+   "seed": "s43",
+   "lines": 1400,
+   "sha256": "493c9c5c6875572bca78552006ed6013709f4517a48c5cf42c08a2e971bbd2ae",
+   "f1": 0.9582325175518622,
+   "f1_equals_manifest": true,
+   "per_doc_equals_manifest": true,
+   "tp_fp_fn": [
+    12079,
+    533,
+    520
+   ]
+  },
+  {
+   "seed": "s44",
+   "lines": 1400,
+   "sha256": "267fbffe94a7ea25510b24aa036e131b73e25bc75d5b0042237990adb74d2bd9",
+   "f1": 0.985395666322724,
+   "f1_equals_manifest": true,
+   "per_doc_equals_manifest": true,
+   "tp_fp_fn": [
+    12415,
+    184,
+    184
+   ]
+  },
+  {
+   "seed": "s45",
+   "lines": 1400,
+   "sha256": "4ed0e3caa02431133398c2e7c7a5e10d0351a965b0c15f91be26bf38e5b53274",
+   "f1": 0.9753013238490417,
+   "f1_equals_manifest": true,
+   "per_doc_equals_manifest": true,
+   "tp_fp_fn": [
+    12340,
+    366,
+    259
+   ]
+  },
+  {
+   "seed": "s46",
+   "lines": 1400,
+   "sha256": "fbf4967f55bd2d04c75e640b6730580d7b8a97283bea2a24ce1baaddd5f6c8e7",
+   "f1": 0.9373271160989489,
+   "f1_equals_manifest": true,
+   "per_doc_equals_manifest": true,
+   "tp_fp_fn": [
+    11860,
+    847,
+    739
+   ]
+  }
+ ],
+ "disclosures": [
+  "gst is not guarded against whole-template losses: A itself loses every gst template on some seed",
+  "the recipe was tuned on A (lr, rank, epochs: E02/E12); only the base changes"
+ ],
+ "S1": {
+  "rule": "X-stack - raw X: paired template t lower bound > 0",
+  "n_templates": 7,
+  "df": 6,
+  "t975": 2.447,
+  "mean": 0.0514195636791548,
+  "ci95": [
+   0.00195179820120224,
+   0.10088732915710737
+  ],
+  "wins": 6,
+  "ties": 0,
+  "per_template": {
+   "Template12": {
+    "a": 1.0,
+    "b": 0.954367666232073,
+    "diff": 0.04563233376792697
+   },
+   "Template2": {
+    "a": 0.8888888888888888,
+    "b": 0.8974930362116992,
+    "diff": -0.00860414732281034
+   },
+   "Template24": {
+    "a": 1.0,
+    "b": 0.9214780600461894,
+    "diff": 0.07852193995381063
+   },
+   "Template39": {
+    "a": 1.0,
+    "b": 0.9530369442705072,
+    "diff": 0.046963055729492775
+   },
+   "Template4": {
+    "a": 1.0,
+    "b": 0.8480360592401803,
+    "diff": 0.15196394075981967
+   },
+   "Template48": {
+    "a": 1.0,
+    "b": 0.9547069271758437,
+    "diff": 0.04529307282415629
+   },
+   "Template7": {
+    "a": 0.9991662497915625,
+    "b": 0.9989994997498749,
+    "diff": 0.00016675004168764662
+   }
+  },
+  "pass": true
+ },
+ "stack_d_seed": 43,
+ "verdict": "pass"
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "public_devcheck_v1",
+ "what": "Dev identity check before the one test pass: the adapter fetched to the test host was re-run on the dev split and compared with the dev run that selected it. Dev split only; no test data.",
+ "adapter": "A-v1-f",
+ "release_repo": "littleatomlabs/Atomlet-Invoice-FATURA2-9B-v1.0",
+ "base": "Qwen/Qwen3.5-9B",
+ "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "check_run": {
+  "run_tag": "e19-a-v1-f-devcheck-dev",
+  "started_utc_or_host_local": "2026-12-11T18:40:27",
+  "code_git_sha": "4ffed454939a4ed125d645b5102e1f2f15008f1e",
+  "gpu": "NVIDIA L40S",
+  "instance_type": null,
+  "vllm": null
+ },
+ "reference_run": {
+  "run_tag": "e19-a-g1-s44-dev",
+  "manifest": "runs/manifests/E19-train-e19-a-g1-s44-dev-20261211-1801.json"
+ },
+ "dev_export_sha256": "251a64e8bc4c1e1ed86944409fd13998f7d14667ed30832850d5c29331cbac41",
+ "n_docs": 1400,
+ "identical_raw_outputs": 1397,
+ "f1_check": 0.9853162949440432,
+ "f1_reference": 0.985395666322724,
+ "f1_reference_equals_manifest": true,
+ "abs_diff_f1": 7.93713786808592e-05,
+ "bar": ">= 1,390 of 1,400 raw outputs byte-identical to the reference dev run, and |F1 check - F1 reference| <= 0.002",
+ "pass": true,
+ "inputs_sha256": {
+  "check_predictions": "05f58da551b263794f1757a0e1865724a3039ddcc96b65ff998be4bed1389e00",
+  "reference_predictions": "267fbffe94a7ea25510b24aa036e131b73e25bc75d5b0042237990adb74d2bd9"
+ },
+ "scorer": "oi.train.score_fatura.score_dir (f1_fatura_v1)"
+}

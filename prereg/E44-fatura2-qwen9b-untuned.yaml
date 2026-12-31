@@ -1,0 +1,162 @@
+# prereg/E44-fatura2-qwen9b-untuned.yaml — E44: untuned Qwen3.5-9B on FATURA2, the same open base as Littlo-9B
+# without our training. Written and committed before any E44 run (dev or test). Every protocol piece is an existing one,
+# imported unchanged: the E19 frontier prompt and pinned shots (oi.prompts.e19_prompt, oi.e21.prompts), E21's raw-arm
+# limits and runner pieces (oi.e21.raw_3shot), the E21 scorer (oi.e21.score; f1_fatura_v1 via oi.train.score_fatura),
+# the test guard (ops/test_guard.py) and the run-once path (ops/run_once.sh, oi.eval.manifest.require_test_once).
+# New code: oi/e44/ (runner and scorer wrapper) and the host scripts ops/aws/e44_launch.sh + e44_host.sh.
+experiment: E44
+title: "Untuned Qwen3.5-9B on FATURA2: the same open base as Littlo-9B, without our training, E19 frontier protocol"
+written: "2026-12-25"
+status: "final; committed before any E44 run, dev or test"
+approval: "approved by the project owner before any E44 run"
+version_note: >-
+  This version replaced an earlier version of the same day before any run. The wording changed; the test plan (one guarded
+  pass of the dev-chosen arm, scored once on the test host) did not. Two checks were added before that pass: the scorer and
+  the download are tried on the dev host first.
+question: >-
+  What does Qwen/Qwen3.5-9B score on the FATURA2 test split with no adapter and no training of ours, prompted the way the
+  frontier models were (e19_frontier_prompt_v1, 0 or 3 pinned train examples), and how does Littlo-9B compare with it?
+kind: >-
+  A comparison, not a gate. There is no pass line: the test score is reported whatever it is, with its interval, JSON
+  validity and cost, and so is the paired difference to Littlo-9B.
+relation_to_e19: >-
+  This comparison was added on 25 December 2026, after Littlo-9B's FATURA2 test score was known. It is not part of E19's
+  rules and does not change E19's verdict; prereg/E19-fatura2-g1.yaml still describes a-v1-f as the only model of E19
+  with a test pass, which stays true of E19.
+disclosure:
+  written_after: >-
+    Known when this rule was written: the FATURA2 test scores of Littlo-9B (a-v1-f), of the two frontier models and of the
+    other bases' fine-tuned models; the FATURA2 dev scores, with this same 3-shot protocol, of untuned Gemma-4-12B
+    (0.9378), phi-4 (0.9365), granite-4.2-8b (0.8738) and Olmo-3-7B (0.8493); untuned Qwen3.5-9B's CORD scores (E01).
+    No FATURA2 score of untuned Qwen3.5-9B existed.
+  early_look: >-
+    While first exploring the data, on 30 November and 11 December 2026, we printed some field values and labels from
+    test templates. No model had been run on FATURA2 by then.
+  settings: >-
+    Every setting copies an existing protocol (E19 frontier prompt and shots, E21 raw-arm limits); the one choice left,
+    0-shot or 3-shot, is made on dev by a fixed rule.
+data:
+  dataset: fatura2
+  split_file: oi/data/splits/fatura_official_v1.json   # sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32
+  splits: "fatura_official_v1: train 7,200 / 36 templates; dev 1,400 / 7; test 1,400 / 7"
+  split_used: >-
+    dev (all 1,400 docs) for the two dev arms and the choice between them; test (all 1,400 docs) once, for the chosen arm
+    only. Train: only the three pinned shot documents, as examples in the 3-shot prompt; nothing is trained.
+  test_answers: >-
+    In E44, nobody opens a test document, label or prediction. On the dev host, scripts touch test files only to unpack
+    the download and hash it; everything else that reads test files runs on the test host. There, this run's scorer
+    reads the FATURA2 test answers once, only to score this run, and prints scores and counts only. The test export is
+    written on that host (its rows carry the answers, as every FATURA2 test export does); the runner uses only each
+    row's ID and text. On both hosts, oi.data.fatura verify hashes every FATURA2 file, test files included, to check the
+    download; it prints only the hash check.
+model:
+  base: "Qwen/Qwen3.5-9B"
+  revision: "c202236235762e1c871ad0ccb60c8ee5ba337b9a"   # Littlo-9B's base; oi.datalayer.infer_d.BASES['a']
+  adapter: none
+  thinking: "off: the model's own chat template with enable_thinking=False (oi.e21.prompts.raw_prompt)"
+  decoding: "vLLM greedy (temperature 0)"
+arms:
+  - key: e44-qwen9b-raw-0shot
+    what: >-
+      e19_frontier_prompt_v1 as the system turn (field list and definitions), the document as the only user turn, no
+      examples. E21 raw-arm limits: max_model_len 8,192, max_new_tokens 1,024; a prompt longer than 8,192 - 1,024 tokens
+      is not generated, its output is "" (all gold fields FN), counted and listed. 4-doc warm-up before the timed batch.
+      Parser parse_e11_v1.
+    dev_run_tag: e44-qwen9b-raw-0shot-dev
+  - key: e44-qwen9b-raw-3shot
+    what: >-
+      As 0-shot plus e19_shots_v1 (Template20_Instance179, Template15_Instance167, Template36_Instance119, refused unless
+      exactly these three in this order) as user/assistant turns: E21's raw-3shot arm on base Qwen3.5-9B.
+    dev_run_tag: e44-qwen9b-raw-3shot-dev
+  - key: e44-qwen9b-raw-d
+    what: "the dev-chosen arm; the only arm with a test pass. Test run tag e44-qwen9b-raw-<k>shot-test."
+selection:
+  rule: >-
+    Each dev arm runs once on all 1,400 dev docs. The arm with the higher dev f1_fatura_v1 point estimate goes to test.
+    Exact tie -> 3-shot (the protocol of the other untuned arms and of the frontier rows of the main table).
+  not_used: "intervals, JSON validity, cost and slices are reported beside; they do not decide"
+  script: >-
+    python -m oi.e44.score select <0-shot dev manifest> <3-shot dev manifest> --out <gate file> writes the gate_verdict_v1
+    file (gate E44-SELECT, model e44-qwen9b-raw-<k>shot, "selected on dev; not a performance gate") from the two dev
+    manifests only. A reviewer confirms the choice from the dev manifests (RECHECK line) before the test pass.
+  failed_dev_arm: "a failed dev arm is not rerun silently; a rerun is recorded with its reason and stays within the same budget"
+metric:
+  name: f1_fatura_v1
+  scorer: >-
+    oi.e21.score (score_fatura.score_dir) through oi.e44.score. Dev: each arm is scored once on the dev host as a trial,
+    the same way the test host will score (no ledger row; both must exit 0 before a test pass can be staged), and then on
+    the laptop for the ledger, which refuses unless the host's scores equal the laptop's (pooled F1 and per-template
+    counts). Test: scored on the test host, inside the one pass. Cross-check with oi.e19.score (the frontier scorer): the 3-shot arm on dev and
+    on test (oi.e21.score); the 0-shot arm on dev (oi.e44.score, the same raw_cross_check, refusing on a mismatch); the
+    0-shot arm on test, if it is the chosen arm, has none.
+  interval: >-
+    As the report's main table: 95% template-level t-interval (df 6, oi.eval.fatura_stats.template_t); template bootstrap
+    and document bootstrap (10,000 resamples, rng 0) reported beside, the document one labelled as ignoring template
+    correlation.
+  beside: >-
+    json_valid_v1 and json_parsed; counts of prompts not generated (too long) and of outputs that hit max_new_tokens; cost
+    in USD per 1,000 invoices worked out as Littlo-9B's: g6e.xlarge on-demand USD/h / measured warm batch docs per second
+    (serving_ref_v1), the price read at launch and recorded. The 3-shot prompt is longer than Littlo-9B's; that cost is
+    reported, not adjusted.
+  slices: "the 20 field slices, the 7 template slices and the two field groups, as E19; reported, none decides"
+hardware: >-
+  Dev and test passes each on one g6e.xlarge (1x L40S); the instance type is in every infer.json and manifest.
+comparison_with_littlo_9b:
+  test: >-
+    Littlo-9B minus untuned Qwen3.5-9B, f1_fatura_v1, paired by template over the 7 test templates: each template's pooled
+    F1 from the saved per-template tp/fp/fn of the two test manifests, the 7 differences, and their 95% template t-interval
+    (df 6) with oi.eval.fatura_stats.template_t, the function behind the report's paired template intervals
+    (fatura_stats.paired_template_t applies the same t to per-template differences). The script refuses any other
+    Littlo-9B manifest. Littlo-9B's side is read only from
+    metrics.official.per_template of runs/manifests/E19-train-e19-a-v1-f-test-20261211-1854.json; its predictions are
+    neither rescored nor opened. Script: python -m oi.e44.score paired <that manifest> <E44 test manifest>.
+  dev: >-
+    The same difference on dev, labelled dev: Littlo-9B's dev counterpart is its own dev pass,
+    runs/manifests/E19-train-e19-a-g1-s44-dev-20261211-1801.json (seed 44 = a-v1-f), per-template tp/fp/fn over the 7 dev
+    templates, against the chosen arm's dev manifest (python -m oi.e44.score paired ... --split dev). Reported beside,
+    labelled dev; it decides nothing. a-v1-f was itself chosen on dev as the best of five seeds, so this dev difference
+    leans towards Littlo-9B.
+  reading: >-
+    Fixed before any run, word for word as oi.e44.score.READINGS. The readings say what is compared and credit nothing to
+    the training alone.
+    Interval wholly above zero: "On this test Littlo-9B scores higher than its own base, not fine-tuned and with the
+    frontier prompt: the paired interval over the 7 test templates lies above zero."
+    Interval includes zero (a bound of exactly zero counts as including it): "The paired interval over the 7 test
+    templates includes zero, so this test cannot tell the two apart."
+    Interval wholly below zero: "On this test Littlo-9B scores lower than its own base, not fine-tuned and with the
+    frontier prompt: the paired interval over the 7 test templates lies below zero."
+    Each sentence is followed by the two pooled scores, the paired difference and its interval, and by this line
+    (oi.e44.score.PROMPT_NOTE): "The two set-ups differ in prompt as well as in training: Littlo-9B gets its one-line
+    instruction, its base gets the frontier prompt, which does not state the buyer and bill_to labelling rule."
+test_condition: >-
+  ONE test pass, for e44-qwen9b-raw-d only, and only through ops/test_guard.py --task fatura --model
+  e44-qwen9b-raw-<k>shot --run-tag e44-qwen9b-raw-<k>shot-test --gate <selection file> --recheck <review file> --prereg
+  prereg/E44-fatura2-qwen9b-untuned.yaml: this rule committed and unmodified, the selection file, a reviewer's line
+  `RECHECK E44-SELECT e44-qwen9b-raw-<k>shot PASS`, the test-fatura lock, no earlier TEST row or receipt for that model,
+  and the receipt. On one g6e.xlarge, under ops/run_once.sh (one attempt; oi.e44.raw refuses test without OI_TEST_ONCE and
+  the receipt before any test file is opened), with a storage marker created only if absent so a second host cannot start
+  a second pass. The host downloads the public FATURA2.zip (Zenodo 10371464; size, sha256 and FATURA_CONTENT_SHA256
+  checked), writes the guarded test export, checks that its sha256 equals the test export behind every other FATURA2 test
+  score, runs the chosen arm, and scores it (oi.e44.score score --ledger) inside the same run-once start; then its outputs
+  are uploaded and the host shuts down. If the test run fails, it stops: there is no second pass.
+rehearsal_on_dev: >-
+  The dev host runs the test host's steps wherever that needs no test receipt: inference and scoring (a trial, as on the
+  test host) for each arm, then download and verify of FATURA2.zip, upload, shutdown. A staged test pass is refused unless
+  the dev host's two scorer trials and its download check exited 0. The one step a dev host cannot rehearse is the
+  writing of the guarded test export, which needs the test receipt.
+records:
+  ledger: "one row per dev arm, one TEST row, one row each for the dev and test paired differences (run IDs, manifests)"
+amendment_2026_12_25: >-
+  Dated addition. The text above is the version committed at 2b35938, before any E44 run; its status line, the
+  approval line and version_note describe that version. This addition was written on 25 December 2026 at 20:50 IST,
+  after both dev runs had finished and their scores were known, and before the test pass. It changes one thing, in
+  test_condition and in rehearsal_on_dev: both hosts load FATURA2.zip from our own copy instead of downloading it from
+  Zenodo, because the download from Zenodo failed on the dev host; the cause is unknown. The copy was downloaded earlier
+  from Zenodo (record 10371464, on 1 December 2026; its size and MD5 equal the values Zenodo lists) and is kept in our
+  private storage, never in a public place. The checks are unchanged: size 690,717,658 bytes, sha256
+  984e3812b8b7c632e668a2dd92afab5ae44631face24efe53e543910e5fca474, and oi.data.fatura verify of the content; the copy
+  passed the same three checks before it was stored. For data.test_answers: the copy holds the test answers, as the
+  download did; only scripts touch it. Before the test pass, a short dev run of the download check alone (no model, no
+  scoring) checks the copy on the dev host; its cost counts towards the same budget. The two dev scores stand and were
+  not run again. The arms, the choice of the 3-shot arm by the fixed rule, the prompt, the scoring, the readings and the
+  one test pass do not change.

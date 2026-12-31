@@ -1,0 +1,143 @@
+# prereg/E19-g1-test-selection.yaml — the A-v1-f pick for E19 (gate E19-a-v1-f of prereg/E19-fatura2-g1.yaml, frozen at
+# main f35b59c), written BEFORE the E19 adapter test pass and before any E19 adapter test output exists. Owner: train.
+# It applies the frozen rule to the five scored dev seeds; it changes no recipe, prompt, setting, metric or rule.
+# Why a separate note (the baselines pattern, prereg/E19-frontier-sonnet-test-selection.yaml): the frozen prereg must stay
+# unmodified, and the pick plus the exact test command have to be in git before any test doc is read.
+experiment: E19
+title: "E19: A-v1-f = e19-a-g1-s44 (dev-best of 5 seeds of g1-ep3), the one adapter with a FATURA2 test pass"
+owner: train
+written: "2026-12-11"
+question: >-
+  Which seed of the chosen cell (g1-ep3, train-R44) becomes A-v1-f, by the frozen rule (dev-best f1_fatura_v1 point
+  estimate on all 1,400 dev docs; exact tie -> lower seed), with no test number seen?
+data:
+  dataset: fatura2
+  split_file: oi/data/splits/fatura_official_v1.json   # sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32
+  split_used: "pick on dev (1,400 docs, 7 templates) only; test (1,400 docs, 7 templates) once, for A-v1-f only"
+  dedup: "none (0 duplicates; no de-dup column)"
+metric:
+  name: f1_fatura_v1
+  version_status: "confirmed (ADR-040)"
+  selection: "dev point estimate (prereg/E19-fatura2-g1.yaml gates E19-a-v1-f)"
+  ci: "paired template t-interval (df 6, ADR-040 item 5) first; template and document bootstraps beside; none decides the pick"
+seeds: [42, 43, 44, 45, 46]
+pick:
+  rule: "prereg/E19-fatura2-g1.yaml seed_runs + gates E19-a-v1-f: A-v1-f = dev-best seed; exact tie -> lower seed"
+  tool: >-
+    scripts/e19_select.py seeds (at this commit) on the five manifests below; output
+    experiments/E19-fatura2-g1/seed_selection.json (sha256 a7711bb47828f138d00895ce5de1565999d09497678657487aa9855af532f97e)
+  dev_f1:                         # f1_fatura_v1 on all 1,400 dev docs; results-ledger rows
+    s42: "0.9823 (train-R44, run E19-train-e19-a-g1-s42-ep3-dev-20261211-1148; also the epoch-pick run)"
+    s43: "0.9582 (train-R46, E19-train-e19-a-g1-s43-dev-20261211-1457)"
+    s44: "0.9854 (train-R49, E19-train-e19-a-g1-s44-dev-20261211-1801)"
+    s45: "0.9753 (train-R48, E19-train-e19-a-g1-s45-dev-20261211-1520)"
+    s46: "0.9373 (train-R47, E19-train-e19-a-g1-s46-dev-20261211-1516)"
+  five_seed: "mean 0.9677, SD 0.0200 (n = 5, sample SD), range 0.9373-0.9854"
+  chosen: >-
+    s44 (0.9854; next s42 0.9823, so no tie). Template t [0.9501, 1.0207]; template bootstrap [0.9552, 1.0000];
+    doc bootstrap [0.9834, 0.9874] (never decides).
+  optimism: >-
+    The pick is the maximum of 5 dev seeds, so its dev F1 (0.9854) overstates what the recipe gives; the 5-seed mean
+    (0.9677 +- 0.0200) is the dev estimate of the recipe. Only the test number counts for A-v1-f.
+models:
+  - a-v1-f   # = e19-a-g1-s44; the model key in the test guard, the receipt and the TEST ledger row
+not_tested: "e19-a-g1-s42 (all three epoch cells), e19-a-g1-s43, e19-a-g1-s45, e19-a-g1-s46: never touch test"
+adapter:
+  run: e19-a-g1-s44 (configs/e19_a_g1_s44.yaml at 5f3b2e3; train_summary git_sha 5f3b2e3, 7,200 docs)
+  base: Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a
+  s3: s3://<private-bucket>/train/e19-a-g1-s44/adapter/
+  s3_label_note: >-
+    The s44 manifest's s3_adapter field reads s3://<private-bucket>/train/adapters/e19-a-g1-s44/adapter/, a
+    prefix that holds no objects (true for all 7 E19 manifests: scripts/e19_queue.sh labels a path that nothing uploads
+    to; sft.py's s3_sync writes <bucket>/train/<tag>/). Manifests are not edited; the corrected prefix and evidence
+    are in runs/manifests/corrections/E19-s3-adapter-20261211.json. No score changes.
+  sha256:                          # of the S3 copy, downloaded to the laptop 2026-12-11
+    adapter_model.safetensors: aa72fe016f40d7b81f048886ce47a1cacdc6d847d2def66d6ca0bfafd5fc4ace   # 232,818,064 bytes
+    adapter_config.json: 5f756a93873372dcf86808c8ea46a19d7a91fac44b93068cfab721eff8d26997          # r 32, alpha 64, dropout 0.05
+    tokenizer.json: a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f
+    tokenizer_config.json: f6fdf337c2c5f4ed8190168a772c83f5c9364d225abae63223fde372e3cfb71f
+    chat_template.jinja: a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715
+  provenance: >-
+    Host A (where s44 trained and ran its dev pass) is terminated, so the S3 copy cannot be byte-compared with the
+    file the dev pass loaded. Evidence it is that file: S3 LastModified 2026-12-11T18:01:02Z, 2 s before the dev pass
+    started (infer.json started 18:01:04Z), adapter_config matches the recipe. The pre-test dev check below closes this.
+slices:
+  size_rule: "as prereg/E19-fatura2-g1.yaml slices.size_rule (ADR-040 item 4: >= 20 gold fields or >= 20 docs AND >= 2 templates); every named slice reported on test with its n; none blocks"
+  named:
+    - "as prereg/E19-fatura2-g1.yaml slices.named (the field-type, field-group and 7 test-layout slices), unchanged"
+deviation:                         # reviewer §43 M1' (replaces M1): naming only
+  frozen_wording: >-
+    prereg/E19-fatura2-g1.yaml#test_condition at f35b59c: the gate file is "gate_verdict_v1, gate E19-G1, model
+    a-v1-f, \"candidate admitted\"", and the reviewer line is `RECHECK E19-G1 a-v1-f PASS`.
+  used_instead: >-
+    gate E19-FINAL-ARM (gate file experiments/E19-fatura2-g1/gate-a-v1-f.json, model a-v1-f, verdict pass = candidate
+    admitted) and the reviewer line `RECHECK E19-FINAL-ARM a-v1-f PASS` (baselines' E19-FRONTIER-FINAL-ARM pattern).
+  why: >-
+    ops/test_guard.py's receipt copies only {gate, verdict} from the gate file, not its note. Under the frozen name the
+    receipt next to the a-v1-f TEST row would read "E19-G1 pass" months before E19-G1 is judged; E19-FINAL-ARM cannot be
+    read that way.
+  scope: >-
+    Naming only. No rule, number, model, split, metric, host or test step changes. E19-G1 itself is still judged in
+    January, on test against the best frontier arm, in its own verdict file.
+gates:
+  - id: E19-FINAL-ARM
+    rule: >-
+      A-v1-f admitted to its one test pass (candidate admitted, pre-test; not a performance gate and not the E19-G1
+      verdict, which is judged on test in January in its own file). This is the admission file the frozen prereg's
+      test_condition names, under the name in `deviation` above. Needs: this note committed before any test; the pick
+      above follows the frozen rule; the adapter sha256 above; the reviewer's `RECHECK E19-FINAL-ARM a-v1-f PASS`;
+      master's go. Verdict file: experiments/E19-fatura2-g1/gate-a-v1-f.json.
+test_pass:                          # the ONE pass; any change to it is a new note and a new RECHECK
+  host: "one g6e.xlarge (1x L40S), us-east-1, Agent=train; serving_ref_v1 (ops/serving_reference.yaml): 1.861 USD/h, vLLM 0.34.0 offline batch, CUDA graphs on"
+  steps:
+    - "laptop: OI_AGENT=train coordination/lock acquire test-fatura --purpose 'E19 A-v1-f test pass'"
+    - >-
+      laptop: OI_AGENT=train python ops/test_guard.py --task fatura --model a-v1-f --run-tag e19-a-v1-f-test
+      --gate <project>/experiments/E19-fatura2-g1/gate-a-v1-f.json --recheck <the reviewer's recheck file>
+      --prereg prereg/E19-g1-test-selection.yaml  -> receipt runs/test_guard/e19-a-v1-f-test.json
+    - "laptop: uv run python -m oi.train.fatura_io export-test e19-a-v1-f-test  (data/train-e19-test/, only behind the receipt)"
+    - "laptop: launch ONE g6e.xlarge (launch-gpu lock; never g6e.2xlarge for this pass); bootstrap + sync at this code"
+    - "laptop: scripts/e19_stage_data.sh <ip> --test e19-a-v1-f-test  (train/dev and test exports in separate host folders)"
+    - "host: aws s3 cp --recursive the adapter prefix above to ~/oi/ckpt/e19-a-g1-s44/adapter; sha256 of every file must equal the list above, else stop"
+    - >-
+      host, pre-test dev check (dev only, plain run, not the test tag; ≈2 min of GPU): python -m oi.train.infer_fatura
+      e19-a-v1-f-devcheck-dev ~/oi/ckpt/e19-a-g1-s44/adapter 1.861 --split dev --max-lora-rank 32. On the laptop after
+      a verified pull: (1) compare its predictions.jsonl with s44's pulled dev predictions
+      (runs/aws/oi-train/<instance-id>/e19-a-g1-s44-dev/predictions.jsonl) doc by doc on the `raw` field;
+      (2) score it without --ledger. "Same adapter" means BOTH >= 1,390 of 1,400 docs byte-identical on `raw` AND
+      |F1 - 0.985396| <= 0.002. Anything else: stop before test and report to master. Record the number of differing
+      docs (journal + the test row's notes). Why doc-level (reviewer §43 M2): s44 and s42-ep3 give byte-identical raw
+      output on 1,361 of 1,400 dev docs and F1 0.9854 vs 0.9823, so F1 alone cannot tell s44 from s42; s43 matches
+      s44 on 752.
+    - >-
+      laptop: oi-aws.sh --agent train run --test e19-a-v1-f-test e19-test-a
+      "OI_ADAPTER_S3=s3://<private-bucket>/train/e19-a-g1-s44/adapter/ ~/.local/bin/uv run --no-sync python -m
+      oi.train.infer_fatura e19-a-v1-f-test ~/oi/ckpt/e19-a-g1-s44/adapter 1.861 --split test --test-guard-tag
+      e19-a-v1-f-test --max-lora-rank 32"  (ops/run_once.sh, one attempt; ADR-042 laptop sentinel
+      ~/.oi/test_once/train/e19-a-v1-f-test written; never deleted)
+    - "laptop: verified pull; terminate the host by ID; release test-fatura"
+    - >-
+      laptop, clean tree on main: uv run python -m oi.train.score_fatura
+      runs/aws/oi-train/<instance>/e19-a-v1-f-test --ledger --instance-type g6e.xlarge; the manifest must label
+      serving_setup "reference"
+  scorer: >-
+    f1_fatura_v1 (oi/eval/fatura_metrics.py, confirmed). Reported in this order: the per-template table on the 7 test
+    templates and the template t-interval (layout CI first); then the template bootstrap and the document bootstrap
+    (labelled "ignores template correlation"); json_valid / json_parsed; the named slices with their n; $/1k docs on
+    serving_ref_v1. The paired template t-interval vs the best frontier arm comes with E19-G1 (January).
+  ledger_row: "split column exactly 'test'; model key a-v1-f; one row only"
+  cost: "[removed: internal budget]"
+report_plan: >-
+  The E19 write-up (README / report), dev part: (N2) lead with the 5-seed dev mean +- SD (0.9677 +- 0.0200) and give
+  each seed's per-template F1 table, before any single-seed number, because one run's template t-interval does not
+  cover seed variance; (N3) say plainly that s42 was also the epoch-pick run (it kept the default ep3, so the bias is
+  small); (pick) A-v1-f is the best of 5 dev seeds, so its dev F1 (0.9854) is optimistic: only the test number counts
+  for A-v1-f. Also: the low-seed failure pattern (whole held-out templates missed: gst, a spurious amount_tax, s46's
+  Template4 dates and document_id), the Template2 gstin / gstin_seller naming convention, and the "debug" serving label
+  on every dev cost cell (seed hosts were g6e.2xlarge or xlarge; only the test pass is serving_ref_v1).
+  Deviations list: the admission gate is named E19-FINAL-ARM instead of the frozen E19-G1 (naming only; see `deviation`).
+test_condition: >-
+  One pass, only after the gate file above (E19-FINAL-ARM, candidate admitted, pre-test; see `deviation`), the
+  reviewer's `RECHECK E19-FINAL-ARM a-v1-f PASS` and master's go, only through
+  ops/test_guard.py --task fatura with lock test-fatura held by train, as in test_pass above. No other E19 seed or grid
+  cell ever touches test. A second pass needs the lead.

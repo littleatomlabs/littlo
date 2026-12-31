@@ -1,0 +1,89 @@
+{
+  "run_id": "E25-train-s7-ollama-granite-stack-d-q4_k_m-20261217-1333",
+  "agent": "train",
+  "experiment": "E25",
+  "kind": "ollama_check",
+  "summary": "S7: the GGUF served by Ollama gives the same output as llama.cpp on the 21 pre-check dev docs, with thinking off S11 re-run (n134) on the frozen Modelfiles; supersedes E25-train-s7-ollama-granite-stack-d-q4_k_m-20261217-1053.",
+  "pass": true,
+  "artefact": {
+    "adapter": "granite-stack-d",
+    "quant": "Q4_K_M",
+    "ollama_model": "littleatomlabs/atomlet-invoice-fatura2-8b:q4_k_m",
+    "gguf_file": "Atomlet-Invoice-FATURA2-8B-v1.0-Q4_K_M.gguf",
+    "gguf_sha256": "be9a72b019332d00706ca7a25eb6a2a024f8af719c4a73855521acfae96cd873",
+    "modelfile_sha256": "4c57f883f1cce5e25bf65da6aecf14a8f63507f922a798a9c4b52509990fe496",
+    "gate_manifest": "runs/manifests/E25-train-granite-stack-d-gguf-q4_k_m-dev-20261216-1654.json",
+    "modelfile_tested": {
+      "path": "release/fatura2/ollama/Modelfile-8B-Q4_K_M",
+      "git_sha": "bff062237eb66ed6dd0fe1934b404e5221a5e215",
+      "sha256": "4c57f883f1cce5e25bf65da6aecf14a8f63507f922a798a9c4b52509990fe496",
+      "note": "the frozen Modelfile, byte-equal to the one shipped at the S11 text freeze"
+    }
+  },
+  "ollama": {
+    "version": "0.40.22",
+    "template_source": "gguf_chat_template",
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "show_details": {
+      "parent_model": "Atomlet-Invoice-FATURA2-8B-v1.0-Q4_K_M.gguf",
+      "format": "gguf",
+      "family": "granite",
+      "families": [
+        "granite"
+      ],
+      "parameter_size": "8.8B",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "think": false
+  },
+  "n_docs": 21,
+  "legs": {
+    "generate": {
+      "git_sha": "bff062237eb66ed6dd0fe1934b404e5221a5e215",
+      "schema": "e25_ollama_check_v4",
+      "report": "s11/ollama/check-granite-stack-d-q4_k_m.json",
+      "report_sha256": "d17b350a8e63ad6ddb6fbc3e4e028ae4313b379602346ac3fceb66535f631cd8",
+      "pass": true,
+      "pass_rule": "21 docs; templated == raw (same machine) on every doc; prompt IDs == S6 wherever context is returned",
+      "n_raw_equal": 21,
+      "prompt_ids_equal_s6": 21,
+      "n_context_returned": 21,
+      "vs_s6_cuda": {
+        "n_templated_equal_s6": 21,
+        "n_raw_equal_s6": 21
+      },
+      "started_ist": "2026-12-17 13:33",
+      "ended_ist": "2026-12-17 13:36",
+      "ended_utc": "2026-12-17T08:06:45+00:00"
+    },
+    "chat": {
+      "git_sha": "bff062237eb66ed6dd0fe1934b404e5221a5e215",
+      "schema": "e25_ollama_chatcheck_v1",
+      "report": "s11/ollama/chat-granite-stack-d-q4_k_m.json",
+      "report_sha256": "cde46e56b7c431a8ed2a4dadfc3affc0c323949bcda5e137aa615e6ddf78ba45",
+      "pass": true,
+      "compare_report_pass": true,
+      "n_chat_equal_generate": 21,
+      "n_chat_equal_raw": 21,
+      "started_ist": "2026-12-17 13:36",
+      "ended_ist": "2026-12-17 13:38",
+      "ended_utc": "2026-12-17T08:08:20+00:00"
+    }
+  },
+  "hardware": {
+    "host": "laptop",
+    "chip": "Apple M5 Max",
+    "backend": "Metal (Ollama llamacpp runner)"
+  },
+  "costs": {
+    "usd": 0.0,
+    "note": "local run; no cloud spend"
+  },
+  "reports_note": "Both reports stay in the project's private E25 folder (per page: sha256s, lengths and equality flags of the outputs; no output text). Their sha256 is recorded here.",
+  "supersedes": "E25-train-s7-ollama-granite-stack-d-q4_k_m-20261217-1053"
+}

@@ -1,0 +1,239 @@
+# PUBLIC COPY of prereg/E19-fatura2-g1.yaml (234 lines, sha256 4a2d7cf27fb4860671aebeb80e519c350113a8e2c51648616c1a6853ed0247fa,
+# committed in final form 2026-12-11 13:05 IST). The rule is unchanged; 7 of 234 lines carry "[removed: ...]" notes (lines of
+# the original: L2-3 a quoted approval and its time; L9 a comparison with DocILE; L12 a DocILE result; L132 a funding note;
+# L133 an internal budget name; L220 the AWS budget). One more line, L91, named our private pre-download checking tool;
+# here it reads "pre-download safety check", without a mark. provenance/sources.json names both this file and the original.
+# prereg/E19-fatura2-g1.yaml — E19 (ADR-039, option F): the G1 recipe (E12 / A-v1-d) replicated on FATURA2. Owner: train.
+# STATUS: written 2026-12-11, before any E19 run or result. The lead's decisions are in (ADR-040, [removed: time of the approval]:
+# [removed: quoted internal approval]): metric, split, field set, slice rule, CI rule, epoch-pick rule,
+# X/Y, price column, AWS envelope and the frontier design J. It is frozen on main after the reviewer's final check.
+# Data facts come from scout's inbox 006 (data and metric pinned at main 9a36956; experiments/E19-fatura-data/README.md).
+# Why a replication and not a new tuning study:
+#   - the claim under test is "the G1 recipe transfers to a second invoice dataset", so the recipe is fixed at E12's
+#     chosen cell (g1-ep3);
+#   - the one setting re-checked is the epoch count, because FATURA2 documents are [removed: an internal comparison] and come
+#     from 50 synthetic templates (overfitting to templates is the most likely difference). Epoch adapters of one run
+#     check it for the price of dev inference only;
+#   - no lr arm: E12's lr question [removed: an internal result] stays a DocILE question.
+experiment: E19
+title: Replicate the G1 recipe on FATURA2 (Qwen3.5-9B + LoRA, E12 recipe) -> adapter A-v1-f, vs prompted frontier models
+owner: train
+written: "2026-12-11"
+question: >-
+  On FATURA2 invoices from templates (layouts) never seen in training, does the E12 recipe (Qwen3.5-9B rev c2022362 +
+  QLoRA) again come within X F1 points of the best prompted frontier baseline (or beat it) at <= 1/Y of its cost per
+  1k documents, on one guarded test pass? And what does one specialisation cost on a second dataset?
+data:
+  dataset: fatura2
+  source: >-
+    The official FATURA2 release (Zenodo record 10371464, CC-BY-4.0; files pinned by oi.data.fatura
+    FATURA_CONTENT_SHA256 d27ad89d1cfcc2954b96fa3451122be25e6097362845fbb258ce535820e2359c), loaded by oi.data.fatura
+    at main 9a36956 (reviewer §20 A M1: 9a36956 dropped four label alternatives; train and dev targets are identical
+    to 28dac23's, test targets may differ, so the data is pinned at 9a36956). Text-only path: input = the official word
+    stream (layoutlm_HF_format) rendered as visual rows by oi.data.fatura.render_text (the table/logo placeholders
+    dropped, so table cell text is not in the input).
+    Copy ceiling 1.000 on train and dev at 9a36956 (every gold value occurs in the input after norm_fatura_v1). The
+    test figure was counted under the 28dac23 rules and is NOT recounted (no second look at test).
+  split_file: >-
+    oi/data/splits/fatura_official_v1.json (sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32):
+    the authors' own template-held-out split (ADR-040 item 2; E06's seeded proposal superseded). Train 36 templates / 7,200
+    docs; dev 7 / 1,400 (Template2, 4, 7, 12, 24, 39, 48); test 7 / 1,400 (Template3, 10, 11, 23, 30, 49, 50);
+    200 docs per template; templates disjoint across splits.
+  train_docs: >-
+    All 7,200 train docs; nothing dropped. Qwen3.5-9B tokenizer (scout, 2026-12-11): input p50 171 / p95 273 / max 340
+    tokens, target p50 176 / max 301, input + target max 641. No frontier output is in any training file (rule 7).
+  fields: >-
+    20 value fields (oi.data.fatura.FIELDS; ADR-040 item 3; TITLE, NOTE, CONDITIONS, TOTAL_WORDS and
+    PAYMENT_DETAILS are not scored): document_id, date_issue, date_due, po_number,
+    amount_subtotal, amount_discount, amount_tax, gst, amount_total, amount_due, buyer, bill_to, ship_to, seller_name,
+    seller_address, seller_email, seller_site, gstin, gstin_seller, gstin_buyer. Values = official text with printed
+    labels stripped by rules written from train templates only; every remaining label alternative matches a train label
+    (reviewer §18 B M1, fixed at 9a36956). The seller_* and gstin* fields are template-constant
+    (one value per template). Not in dev: po_number, amount_due, ship_to, gstin_seller, gstin_buyer; not in test:
+    gst, amount_due, seller_site, gstin_seller, gstin_buyer. (Test facts here are counts from scout 006 only;
+    nothing else about test is used.)
+  dedup: >-
+    oi.data.dedup (dedup_v1) across train/dev/test: 0 exact and 0 near duplicates (at 0.9 and at 0.8), so no de-dup
+    column is reported (scout 006, §2).
+  test_access: "test docs are never exported or read before the single guarded pass (test_condition); counts/hashes only"
+metric:
+  name: >-
+    f1_fatura_v1, CONFIRMED by the lead (ADR-040 item 1, as scout proposed at main 9a36956; code
+    oi/eval/fatura_metrics.py, whose METRIC_STATUS must read "confirmed" before any E19 score is written):
+    f1_docile_v1's KILE part unchanged in shape (unit = a (field, normalised value) pair; per-doc sets; micro F1
+    pooled over documents; FP includes field names not in gold; unparseable output = empty prediction).
+    Differences, and only these (experiments/E19-fatura-data/README.md §5):
+    - normaliser norm_fatura_v1 = norm_docile_v1 plus (a) ':' becomes a space, (b) the six amount fields compare
+      the number ("441.14 EUR" = "441.14"), (c) amount_discount compares the absolute amount. So the currency mark
+      is NOT scored on FATURA2 ("441.14 EUR" = "441.14 USD"; normalize_fatura docstring at 9a36956), unlike DocILE's
+      currency_code_amount_due;
+    - the shared E19 schema {"fields": {name: [values]}} and no line-item part (no gold): other top-level keys are
+      ignored, and a prediction without a "fields" object scores as empty;
+    - the field set above.
+    Confirmed 2026-12-11 (ADR-040), before any E19 result exists.
+  also_reported: "per-field F1, json_valid (strict) and json_parsed shares"
+  parser: >-
+    One rule for both arms (agreed with baselines 2026-12-11; E11's parse_e11_v1 logic): strip one leading <think>
+    block; then the Phase 1 ```json fence rule; else the text from the first "{" to the last "}"; else empty prediction
+    (all FN). json_valid = the strict JSON parse rate, reported beside json_parsed for every arm.
+  ci: >-
+    Decided (ADR-040 item 5; scout README §4 "Which CI decides", data/metric sha 9a36956). Docs inside a template
+    share layout, seller and labels, so uncertainty is counted at the template level:
+    - Always reported, for every comparison: the per-template table (F1 per dev/test template), the win count k/7,
+      and the PAIRED TEMPLATE t-INTERVAL: mean of the 7 per-template differences +- t(0.975, df 6) = 2.447 x
+      SD / sqrt(7).
+    - Wherever a rule needs an interval ("lower bound > 0", "within X points"), the paired template t-interval
+      decides.
+    - The template (layout) bootstrap (10,000 resamples, rng 0) and the document bootstrap (10,000 resamples,
+      rng 0, oi.eval.bootstrap.bootstrap_micro_f1) are reported beside it. The document bootstrap is labelled "ignores
+      template correlation".
+    - Any slice-guard standard error uses a template bootstrap (scout §6); a field present in 1 template is
+      report-only.
+    - E19-G1 itself is judged on point estimates (gate below), unchanged.
+    5-seed means average per-doc counts over seeds first.
+  scorer: "laptop, from saved predictions; the SAME scorer code scores the frontier arms (baselines inbox 005)"
+recipe:                            # = E12's chosen cell g1-ep3 (train-R32), unchanged except max_len and the prompt
+  base: Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a   # unchanged revision: pre-download safety check not re-run
+  method: QLoRA 4-bit nf4 (double quant, bf16 compute), LoRA r32 / alpha 64 / dropout 0.05 on q,k,v,o,gate,up,down
+  optimizer: AdamW (transformers default), lr 1e-4, cosine schedule, warmup 5% of steps, effective batch 16 (1 x 16)
+  epochs: 3 (end-of-epoch adapters saved on seed 42; see grid)
+  sequence: "max_len 2048 (the longest train input + target is 641 tokens; 2048 leaves room for prompt and chat template; truncation refused); loss on target tokens only"
+  prompt: >-
+    fatura_prompt_v1: a short fixed instruction (the docile_prompt_v1 pattern: no field list, no examples; the adapter
+    learns the schema), thinking off, compact JSON target = the shared E19 schema {"fields": {name: [values]}} with
+    the 20 fields in oi.data.fatura.FIELDS order (oi.data.fatura at main 9a36956).
+    Versioned like docile_prompt_v1: a wording change is a new version.
+  inference: vLLM 0.34.0 (uv.lock on main pins 0.34.0 for python >= 3.13, which the GPU hosts use; 0.5.0.post1 is the < 3.13 entry, not used on hosts), greedy, offline batch, max_model_len 4096, max_new_tokens 1024 (3.4 x the longest train target, 301 tokens)
+grid:                              # seed 42 only; scored on full dev
+  runs:
+    - {key: g1, lr: 1.0e-4, epochs: 3}   # E12's chosen recipe
+  cells: "end-of-epoch adapters 1, 2, 3 of the one run = 3 cells: g1-ep1, g1-ep2, g1-ep3"
+  selection_rule: >-
+    Decided (ADR-040 item 6; reviewer §20 A S1). Default = g1-ep3 (the E12 recipe unchanged). ep1 or ep2
+    replaces it only if its paired TEMPLATE t-interval (the 7 dev templates, df 6, t = 2.447) for dev f1_fatura_v1
+    minus g1-ep3's has a lower bound > 0; if both do, the higher point estimate; exact tie -> fewer epochs. The paired
+    document bootstrap (10,000 resamples, rng 0) is reported beside it. Applied once, after all 3 cells are scored; no
+    other setting is tried.
+    Why: for a replication the default should move only on template-level evidence. E12's document rule is
+    optimistic on 7 correlated templates, which is exactly the wrong direction here; the lead chose the template
+    t-interval over it.
+  early_cell_protocol: "if ep1/ep2 is chosen, seeds 43-46 keep the 3-epoch schedule and stop after that epoch (stop_after_epoch)"
+seeds: [42, 43, 44, 45, 46]
+seed_runs: >-
+  5 seeds of the chosen cell. Seed 42 = the grid run (its chosen-epoch adapter); seeds 43-46 are new runs. Each is
+  scored on full dev (per-template table, template t-interval and bootstraps as in metric.ci; no de-dup column: 0 duplicates). A-v1-f = the dev-best seed; exact tie -> lower seed.
+  Its dev score is therefore optimistic; the 5-seed mean +- SD is reported beside it.
+models:
+  - a-v1-f                         # = the dev-best seed of the chosen cell (rule above); the only model with a test pass
+  - e19-a-g1-s42                   # grid run (cells e19-a-g1-ep1/ep2/ep3-s42)
+  - e19-a-<cell>-s43
+  - e19-a-<cell>-s44
+  - e19-a-<cell>-s45
+  - e19-a-<cell>-s46
+baselines:
+  owner: baselines (inbox 005; their own prereg code/prereg/E19-fatura2-frontier.yaml, committed before any frontier result)
+  arms: >-
+    the E11 arms carried over (ADR-027/028), frontier design J (ADR-040 item 10): the Claude Sonnet 5.5 arms (0-shot,
+    3-shot) now, via Bedrock first [removed: internal budget], else the Claude API; the Gemini 4 Hydrogen 3-shot and Argon 3-shot arms
+    in early January 2027 [removed: internal budget]. Shots: seed 20261130, 3 FATURA2 train docs from 3 different train layouts. Test passes: the dev-best
+    Sonnet arm and the dev-best Gemini arm, one guarded pass each. Like for like with A-v1-f: same split, same input
+    rendering, same output schema {"fields": {name: [values]}} in FIELDS order, same parser,
+    normaliser, scorer and CI code.
+    If baselines use a seeded dev subsample (50 docs per dev layout = 350, list committed in their prereg), it
+    affects only their arm selection; A-v1-f's dev numbers stay on the full dev split.
+  latency: "kinds differ and are labelled, never merged: frontier = per call under 6 workers; adapter = batch-size 1"
+  prompt_difference: >-
+    the frontier prompt carries the field list with definitions (+ shots); the adapter's prompt does not (it learned
+    the schema in training). This is the E11/E12 setup and is stated in every report.
+gates:
+  - id: E19-recipe
+    rule: "grid.selection_rule above, applied once after the 3 cells are scored on dev"
+  - id: E19-a-v1-f
+    rule: "A-v1-f = dev-best of the 5 seeds (exact tie -> lower seed); 5-seed mean and SD, each seed's per-template table, template and doc bootstrap CIs reported"
+  - id: E19-G1
+    rule: >-
+      Decided (ADR-040 items 7-8; G1's bar, ADR-025): PASS if A-v1-f's test f1_fatura_v1 >= (best frontier arm's
+      test f1_fatura_v1) - 0.03 AND A-v1-f's test $/1k docs <= (that arm's test $/1k docs) / 10.
+      - "best frontier arm" is the higher test F1 of baselines' two test arms (dev-best Sonnet, dev-best Gemini), each
+        with one guarded test pass; its $/1k is that arm's test $/1k.
+      - Frontier $/1k for the gate = the STANDARD list-price column (no caching, no batch; the E11 method; ADR-040
+        item 8). The batch-price column is reported beside it (same tokens, list prices).
+      - The test passes may run in either order (A-v1-f's on AWS in December; under design J the Gemini passes follow
+        in January). E19-G1 is judged once both test numbers exist, so the verdict lands in January.
+      - Judged on point estimates, as in P2-G1.
+      - Always reported beside the verdict: the per-template table and k/7 on the 7 test templates, the paired
+        template t-interval of A-v1-f minus the best arm, and the template and document bootstraps.
+      - No CI decides the gate (ADR-040 item 5: E19-G1 is on point estimates).
+  - id: E19-slices (report-only)
+    rule: >-
+      Every named slice (field types; layouts) is reported for A-v1-f and the best frontier arm on test, and on dev for
+      all seeds, each with its n. The size rule below marks which slices are large enough to read. The slices do not
+      block E19-G1, as in P2-G1 (ADR-040 item 7: G1's bar, option A).
+slices:
+  size_rule: >-
+    ADR-040 item 4 (ADR-025 + scout §6): a slice counts (is read; would block wherever a slice rule applies) only
+    with >= 20 gold fields (field types) or >= 20 docs (layouts) AND >= 2 templates: a field
+    present in one held-out template is one layout's behaviour (and, if template-constant, one value repeated 200
+    times). Smaller slices are reported only.
+  note: >-
+    n = gold fields / templates in dev and in test (scout 006 §3). Field slices with fewer than 2 templates in a split
+    are reported only for that split: dev bill_to and gstin; test po_number, ship_to and gstin. Fields absent from a
+    split are not listed for it. Every layout has 200 docs.
+  named:
+    # field types (dev n / templates ; test n / templates)
+    - field_type:document_id        # dev 1,200 / 6 ; test 1,200 / 6
+    - field_type:date_issue         # dev 1,400 / 7 ; test 1,400 / 7
+    - field_type:date_due           # dev 1,000 / 5 ; test 800 / 4
+    - field_type:po_number          # dev 0 ; test 200 / 1 (reported only)
+    - field_type:amount_subtotal    # dev 1,399 / 7 ; test 800 / 4
+    - field_type:amount_discount    # dev 600 / 3 ; test 600 / 3
+    - field_type:amount_tax         # dev 400 / 2 ; test 600 / 3
+    - field_type:gst                # dev 600 / 3 ; test 0
+    - field_type:amount_total       # dev 1,000 / 5 ; test 1,200 / 6
+    - field_type:buyer              # dev 1,200 / 6 ; test 600 / 3
+    - field_type:bill_to            # dev 200 / 1 (reported only) ; test 600 / 3
+    - field_type:ship_to            # dev 0 ; test 200 / 1 (reported only)
+    - field_type:seller_name        # dev 1,200 / 6 ; test 1,000 / 5 (template-constant)
+    - field_type:seller_address     # dev 1,200 / 6 ; test 600 / 3 (template-constant)
+    - field_type:seller_email       # dev 600 / 3 ; test 800 / 4 (template-constant)
+    - field_type:seller_site        # dev 400 / 2 ; test 0 (template-constant)
+    - field_type:gstin              # dev 200 / 1 ; test 200 / 1 (reported only; template-constant)
+    # field groups
+    - group:template_constant       # seller_* + gstin*: dev 3,600 gold fields ; test 2,600
+    - group:per_document            # all other fields: dev 8,999 ; test 8,200
+    # dev layouts (200 docs each)
+    - layout:Template2
+    - layout:Template4
+    - layout:Template7
+    - layout:Template12
+    - layout:Template24
+    - layout:Template39
+    - layout:Template48
+    # test layouts (200 docs each; scored once, in the guarded pass)
+    - layout:Template3
+    - layout:Template10
+    - layout:Template11
+    - layout:Template23
+    - layout:Template30
+    - layout:Template49
+    - layout:Template50
+cost_reporting: >-
+  Per run: training wall clock and GPU-hours (train_summary.json), USD = hours x the SPEND.md price record.
+  $/1k docs for the gate = serving_ref_v1 only: 1.861 USD/h / (measured test docs/s x 3600) x 1000, on g6e.xlarge,
+  vLLM offline batch, CUDA graphs, labelled by oi.eval.manifest.serving_setup_label. Frontier $/1k = measured tokens x
+  list price read at run time (date + URL), the E11 method. Dev $/1k is reported beside test for every arm.
+budget: "[removed: internal budget]"
+test_condition: >-
+  One test pass for A-v1-f, run once and only after ALL of these:
+  - this prereg is frozen on main and unmodified;
+  - f1_fatura_v1 reads METRIC_STATUS "confirmed" in code (confirmed by the lead, ADR-040);
+  - A-v1-f is picked on dev (gate E19-a-v1-f) and its gate file (gate_verdict_v1, gate E19-G1, model a-v1-f,
+    "candidate admitted") is written;
+  - the reviewer's `RECHECK E19-G1 a-v1-f PASS` line exists;
+  - master gives the go.
+  Then ops/test_guard.py --task fatura (lock `test-fatura`, held by train), the run-once launcher
+  (oi-aws.sh run --test), serving_ref_v1 (g6e.xlarge), scored with f1_fatura_v1 + per-template table, k/7, paired
+  template t-interval and the template and document bootstraps.
+  No seed other than A-v1-f, and no grid cell, ever touches test. A second test pass needs the lead.
+  The frontier arms' test passes (baselines' prereg) may come before or after A-v1-f's; each model is touched once and
+  `test-fatura` is held by one agent at a time.

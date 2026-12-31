@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+*.key
+*.pem
+/data/
+/runs/outputs/
+runs/aws/
+runs/.pulled/
+runs/.test_once/
+runs/.s3_override.log

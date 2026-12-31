@@ -1,0 +1,24 @@
+# serving_reference.yaml — the ONE fixed serving setup on which $/1k docs is reported.
+# Why: Phase 1 cost columns came from A10G, L40S at two prices, and a GCP A100, so they were not strictly comparable.
+# Phase 2 cost claims (P2-G1 "<= 1/10 of frontier $/1k docs") use only runs whose manifest label is "reference"
+# (oi.eval.manifest.serving_setup_label). Any other setup is fine for debugging but is labelled "debug:<mismatch>".
+# Chosen = what Phase 1's G1 cost used (1x L40S, vLLM offline batch, greedy), so Phase 1 and
+# Phase 2 cost numbers stay comparable. Changing this file is a new reference version (bump `version`), never an edit.
+version: serving_ref_v1
+# `match`: keys compared (as strings) against the manifest's hardware + serving dicts. All must match for "reference".
+match:
+  gpu: NVIDIA L40S              # torch.cuda.get_device_name(0) on g6e.xlarge (as recorded in Phase 1 manifests)
+  usd_per_h: 1.861              # g6e.xlarge on-demand us-east-1 (AWS price list 2026-11-30)
+  engine: vllm
+  batching: offline_batch       # every doc of the split in one llm.generate() call (oi.infer.local.generate)
+  enforce_eager: false          # CUDA graphs on; eager mode (A10G workaround in Phase 1) is slower and is a debug setup
+# Documentation only (not matched): how to reproduce the reference run.
+setup:
+  instance_type: g6e.xlarge     # 1x L40S 48 GB, 4 vCPU
+  region: us-east-1
+  vllm: "0.34.0"                # uv.lock on main 2026-12-02 (python 3.13 instances, oi-aws.sh bootstrap)
+  dtype: bf16 (auto)
+  gpu_memory_utilization: 0.90  # oi.infer.local.LocalConfig default
+  max_model_len: 4096           # Phase 1 value; Phase 2 may need more (DocILE lengths) -> new version
+  decoding: greedy, temperature 0
+  throughput: docs_per_s over the whole split (wall clock of the batch call), cost = usd_per_h / 3600 / docs_per_s * 1000

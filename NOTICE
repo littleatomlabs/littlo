@@ -1,0 +1,32 @@
+Littlo FATURA2 code
+Copyright 2026 Aravind S (Little Atom Labs)
+
+This repository's code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains no model weights. The Littlo adapter weights are also licensed under
+the Apache License, Version 2.0, and are published separately on Hugging Face, one repository
+per adapter, each with this LICENSE and the notices in release/fatura2/NOTICE.md.
+
+Third-party material in this repository
+---------------------------------------
+
+1. FATURA2 dataset (CC BY 4.0): identifiers only
+   The split file oi/data/splits/fatura_official_v1.json, and the FATURA2 template and document
+   identifiers named in configs, pre-registrations and run manifests, come from the FATURA
+   dataset (FATURA2 release) by Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini, Zenodo, 2023,
+   doi:10.5281/zenodo.10371464, licensed under the Creative Commons Attribution 4.0 International
+   licence (https://creativecommons.org/licenses/by/4.0/legalcode.en).
+   Changes: the split file lists the authors' own train/dev/test assignment in our own format.
+   The code builds text inputs and 20-field targets from the dataset's annotations, with printed
+   labels stripped by fixed rules (oi/data/fatura.py). No FATURA2 documents, images, annotations
+   or model predictions are included. Get the data from the authors' release.
+
+2. Base-model licences (for the separately published adapters)
+   release/fatura2/LICENSE-base-Qwen3.5-9B.txt: Qwen/Qwen3.5-9B, Apache License 2.0,
+   Copyright 2026 Alibaba Cloud.
+   release/fatura2/LICENSE-base-granite-4.2-8b.txt: ibm-granite/granite-4.2-8b, Apache License 2.0.
+   release/fatura2/LICENSE-base-phi-4.txt: microsoft/phi-4, MIT License,
+   Copyright (c) Microsoft Corporation.
+   None of the three bases ships a NOTICE file at its pinned revision.
+   release/fatura2/NOTICE.md gives the pinned revisions, sources, the Apache-2.0 section 4 checklist
+   and the trademark note. No base model's weights are included here.

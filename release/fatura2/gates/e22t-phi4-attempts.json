@@ -1,0 +1,39 @@
+{
+ "schema": "public_test_attempts_v1",
+ "what": "The test-pass attempts for e22-phi4-stack-d (phi-4). Each start is single-attempt and leaves a sentinel on the host; a further start is refused until the sentinel is moved aside after an explicit go.",
+ "adapter": "e22-phi4-stack-d",
+ "release_repo": "littleatomlabs/Atomlet-Invoice-FATURA2-14B-v1.0",
+ "attempts": [
+  {
+   "n": 1,
+   "start_utc": "2026-12-13T16:52:34Z",
+   "code_git_sha": "5a659418d7c899a11de3714ad5a5de30fb835c05",
+   "rc": 1,
+   "end_utc": "2026-12-13T16:52:45Z",
+   "outcome": "stopped before any test document was read: the inference step found no test-guard receipt on the host (PermissionError raised before the test export was opened); no prediction, nothing scored"
+  },
+  {
+   "n": 2,
+   "start_utc": null,
+   "rc": null,
+   "outcome": "refused at start by the host sentinel left by attempt 1; nothing ran"
+  },
+  {
+   "n": 3,
+   "start_utc": "2026-12-13T16:57:18Z",
+   "code_git_sha": "9a06668bd011f9d4b4fa26fe1961b649fa9d4bd4",
+   "rc": 0,
+   "end_utc": "2026-12-13T17:05:05Z",
+   "outcome": "the one test pass that read test documents; scored as runs/manifests/E22-loop-e22-phi4-stack-d-test-20261213-1657.json"
+  }
+ ],
+ "test_reads": 1,
+ "inputs_sha256": {
+  "attempt1-sentinel/started": "9aa4b1bdb898a2914c83b31a30e45fe2d7bbe30a597e4d1cc0358e21753bd30c",
+  "attempt1-sentinel/rc": "b2b82c5caa7c47c486836541d852326e8f4473b6f4a11083a8fa22929b52fcd0",
+  "e22t-phi4.log": "ae01d3475750cf999fa02b6c0527063b98adb306053d87a1ad0451fdf0f73a9c",
+  "e22t-phi4-r2.log": "c065460291202a479bd7d4c48dcd69ac4d3f22effc674ec47fb7220abce6bdb4",
+  "r3-sentinel/started": "ed89783801b3bf11842fcec419911c854f4ecfe3f5f4a2d6d90d5cb4fc1e88a1",
+  "r3-sentinel/rc": "3003276c5e49f67a271e472edfffc2e7efc6db3658aef3c1cc4bcef966ed4752"
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "gate_verdict_v1",
+  "experiment": "E19",
+  "gate": "E19-G1",
+  "model": "a-v1-f",
+  "verdict": "pass",
+  "rule": "prereg/E19-fatura2-g1.yaml#gates.E19-G1 (ADR-040 items 7-8; G1's bar, ADR-025): PASS iff A-v1-f test f1_fatura_v1 >= best frontier arm's test f1_fatura_v1 - 0.03 AND A-v1-f test $/1k <= that arm's test $/1k (standard list-price column) / 10; point estimates; best frontier arm = higher TEST F1 of the two tested frontier arms (prereg/E19-fatura2-frontier.yaml#gates.E19-G1-REFERENCE)",
+  "note": "Judged in December, not January: ADR-049 moved the Gemini arms' timing only. Both conditions hold on point estimates. A-v1-f is above the best frontier arm (+0.016), not just within 3 points; the paired template t-interval [+0.001, +0.030] is reported beside and does not decide (ADR-040 item 5). A-v1-f's own test template t-interval [0.944, 1.023] and the frontier's [0.931, 1.005] overlap.",
+  "a_v1_f": {
+    "ledger_row": "train-R50",
+    "run_id": "E19-train-e19-a-v1-f-test-20261211-1854",
+    "f1_fatura_v1": 0.9811,
+    "template_t": [0.944, 1.023],
+    "template_bootstrap": [0.944, 1.000],
+    "doc_bootstrap": [0.979, 0.983],
+    "usd_per_1k_docs": 0.0350,
+    "usd_column": "serving_ref_v1 (g6e.xlarge 1.861 USD/h; serving_setup reference)"
+  },
+  "best_frontier_arm": {
+    "model": "gemini-4-hydrogen-3shot",
+    "ledger_row": "baselines-R47",
+    "run_id": "E19-baselines-gemini4hydrogen-3shot-test-20261213-1446",
+    "f1_fatura_v1": 0.9648,
+    "template_t": [0.931, 1.005],
+    "usd_per_1k_docs_standard": 12.893,
+    "usd_per_1k_docs_batch_column": 6.446
+  },
+  "other_frontier_arm": {
+    "model": "claude-sonnet-5-5-3shot",
+    "ledger_row": "baselines-R44",
+    "f1_fatura_v1": 0.9607,
+    "usd_per_1k_docs_standard": 5.927
+  },
+  "bar": {
+    "f1_min": 0.9348,
+    "usd_per_1k_max": 1.2893
+  },
+  "conditions": {
+    "f1": "0.9811 >= 0.9348: true",
+    "cost": "0.0350 <= 1.2893: true (Hydrogen costs 368x A-v1-f per 1k docs)"
+  },
+  "reported_beside": {
+    "a_minus_best_point": 0.0162,
+    "paired_template_t": [0.0015, 0.0303],
+    "wins_ties_losses": "5 / 2 / 0 of 7 test templates",
+    "per_template_a_v1_f": {"Template3": 1.000, "Template10": 0.999, "Template11": 1.000, "Template23": 1.000, "Template30": 1.000, "Template49": 0.887, "Template50": 1.000},
+    "per_template_best_arm": {"Template3": 0.980, "Template10": 0.981, "Template11": 1.000, "Template23": 0.958, "Template30": 1.000, "Template49": 0.883, "Template50": 0.974},
+    "against_batch_column": "the cost condition also holds against Hydrogen's batch column (0.035 <= 0.645)",
+    "against_sonnet": "also holds against the other arm: 0.981 >= 0.931 and 0.035 <= 0.593"
+  },
+  "computation": "experiments/E19-fatura2-frontier/e19_g1_verdict.py (saved test predictions only; no inference) -> e19-g1-computation.json; A-v1-f F1 recomputed from the manifest's per-doc counts equals the manifest (0.98106)",
+  "evidence": [
+    "train-R50",
+    "baselines-R44",
+    "baselines-R47",
+    "code/runs/manifests/E19-train-e19-a-v1-f-test-20261211-1854.json",
+    "code/runs/manifests/E19-baselines-claudesonnet55-3shot-test-20261211-1412.json",
+    "code/runs/manifests/E19-baselines-gemini4hydrogen-3shot-test-20261213-1446.json",
+    "prereg/E19-fatura2-g1.yaml",
+    "prereg/E19-fatura2-frontier.yaml",
+    "prereg/E19-frontier-gemini-test-selection.yaml"
+  ],
+  "written_by": "baselines",
+  "written": "2026-12-13"
+}

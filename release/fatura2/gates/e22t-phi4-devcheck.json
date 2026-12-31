@@ -1,0 +1,34 @@
+{
+ "schema": "public_devcheck_v1",
+ "what": "Dev identity check before the one test pass: the adapter fetched to the test host was re-run on the dev split and compared with the dev run that selected it. Dev split only; no test data.",
+ "adapter": "e22-phi4-stack-d",
+ "release_repo": "littleatomlabs/Atomlet-Invoice-FATURA2-14B-v1.0",
+ "base": "microsoft/phi-4",
+ "base_revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+ "check_run": {
+  "run_tag": "e22-phi4-stack-s43-devcheck",
+  "started_utc_or_host_local": "2026-12-13T16:34:45",
+  "code_git_sha": "5a659418d7c899a11de3714ad5a5de30fb835c05",
+  "gpu": "NVIDIA L40S",
+  "instance_type": "g6e.xlarge",
+  "vllm": "0.34.0"
+ },
+ "reference_run": {
+  "run_tag": "e22-phi4-stack-s43-dev",
+  "manifest": "runs/manifests/E22-loop-e22-phi4-stack-s43-dev-20261213-1209.json"
+ },
+ "dev_export_sha256": "251a64e8bc4c1e1ed86944409fd13998f7d14667ed30832850d5c29331cbac41",
+ "n_docs": 1400,
+ "identical_raw_outputs": 1393,
+ "f1_check": 0.9840463528851496,
+ "f1_reference": 0.9840463528851496,
+ "f1_reference_equals_manifest": true,
+ "abs_diff_f1": 0.0,
+ "bar": ">= 1,390 of 1,400 raw outputs byte-identical to the reference dev run, and |F1 check - F1 reference| <= 0.002",
+ "pass": true,
+ "inputs_sha256": {
+  "check_predictions": "ba62905ef32dd893333bbc206cb63e37c5bc2d4fef25d7c70b6e99b8500cab1a",
+  "reference_predictions": "1b70ece1b87d385b7646336be3767e2bb8444aaa100d10d7af59aea086bfb521"
+ },
+ "scorer": "oi.train.score_fatura.score_dir (f1_fatura_v1)"
+}

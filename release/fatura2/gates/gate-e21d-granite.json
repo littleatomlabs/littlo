@@ -1,0 +1,40 @@
+{
+ "schema": "gate_verdict_v1",
+ "experiment": "E21",
+ "gate": "E21-D",
+ "model": "e21-granite-stack-d",
+ "verdict": "pass",
+ "rule": "prereg/E21-fatura2-base-swap.yaml#gates.E21-D",
+ "evidence": [
+  "<project>/experiments/E21-fatura2-base-swap/gates/e21d-granite.json"
+ ],
+ "stack_d_seed": 44,
+ "stack_d": {
+  "run_tag": "e21-granite-stack-s44-dev",
+  "sha256": "6cbfaef243e04d858326f3c1fa0d6f53f73181049f9808a7763593ea07227629",
+  "adapter": "<host-home>/oi/ckpt/e21-granite-stack-s44/adapter",
+  "s3_adapter": "s3://<private-bucket>/loop/e21-granite-stack-s44/adapter/"
+ },
+ "inputs": {
+  "42": {
+   "run_tag": "e21-granite-stack-s42-dev",
+   "sha256": "46c36b1d759956511a502654843d1e0f1d4824e716a8e71127aa397fa83ebbe7",
+   "s3_adapter": "s3://<private-bucket>/loop/e21-granite-stack-s42/adapter/"
+  },
+  "43": {
+   "run_tag": "e21-granite-stack-s43-dev",
+   "sha256": "c75a82d4e05d8dc042459e2d9eb9a10be7caee14e7ebeb0a95b2d6febd805794",
+   "s3_adapter": "s3://<private-bucket>/loop/e21-granite-stack-s43/adapter/"
+  },
+  "44": {
+   "run_tag": "e21-granite-stack-s44-dev",
+   "sha256": "6cbfaef243e04d858326f3c1fa0d6f53f73181049f9808a7763593ea07227629",
+   "s3_adapter": "s3://<private-bucket>/loop/e21-granite-stack-s44/adapter/"
+  },
+  "raw": {
+   "run_tag": "e21-granite-raw-3shot-dev",
+   "sha256": "379dc555016426544e334f39bc3b1ae9a33aaa85449b4b17d52a64e1966d34e6",
+   "s3_adapter": ""
+  }
+ }
+}

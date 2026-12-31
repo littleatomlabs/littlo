@@ -1,0 +1,59 @@
+# CITATION.cff for the Littlo FATURA2 code repository (Little Atom Labs), at the repository root. Why each value: one
+# author with their affiliation and ORCID iD; version 1.0.0, released on the launch day (5 Jan 2027); the public
+# repository; Apache-2.0 for the code and for our part of the weights. The two references are the FATURA dataset and paper, with the
+# same DOI, arXiv ID, authors, titles and years as the BibTeX in NOTICE.md (fetched 2026-12-13). The arXiv report on
+# this work is added once it has an ID.
+cff-version: 1.2.0
+message: "If you use this code or the Littlo adapters, please cite this repository and the FATURA dataset (references)."
+type: software
+title: "Littlo FATURA2: invoice header extraction adapters and code"
+abstract: >-
+  Code, configs, pre-registrations and run manifests behind the Littlo v1.0 LoRA adapters for Qwen3.5-9B,
+  granite-4.2-8b and phi-4, which turn the text of an invoice into JSON with up to 20 header fields on the FATURA2
+  dataset, and their merged and GGUF versions.
+authors:
+  - given-names: Aravind
+    family-names: S
+    affiliation: Little Atom Labs
+    orcid: "https://orcid.org/0009-0002-2866-1129"
+version: 1.0.0
+date-released: "2027-01-05"
+license: Apache-2.0
+repository-code: "https://github.com/littleatomlabs/littlo"
+keywords:
+  - invoice extraction
+  - information extraction
+  - document understanding
+  - LoRA
+  - FATURA2
+references:
+  - type: data
+    title: "FATURA Dataset"
+    authors:
+      - family-names: Limam
+        given-names: Mahmoud
+      - family-names: Dhiaf
+        given-names: Marwa
+      - family-names: Kessentini
+        given-names: Yousri
+    publisher:
+      name: Zenodo
+    year: 2023
+    month: 12
+    doi: 10.5281/zenodo.10371464
+    url: "https://doi.org/10.5281/zenodo.10371464"
+    license: CC-BY-4.0
+  - type: article
+    title: "FATURA: A Multi-Layout Invoice Image Dataset for Document Analysis and Understanding"
+    authors:
+      - family-names: Limam
+        given-names: Mahmoud
+      - family-names: Dhiaf
+        given-names: Marwa
+      - family-names: Kessentini
+        given-names: Yousri
+    year: 2023
+    identifiers:
+      - type: other
+        value: "arXiv:2311.11856"
+    url: "https://arxiv.org/abs/2311.11856"

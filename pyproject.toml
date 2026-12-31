@@ -1,0 +1,44 @@
+# pyproject.toml — Littlo code package (Little Atom Labs).
+# Why these deps: the laptop/CI extra set is light (datasets, pyarrow, numpy, pyyaml); GPU-only stacks (vllm, unsloth)
+# live in optional extras so `make check` runs anywhere. Dependencies are add-only.
+[project]
+name = "oi"
+version = "1.0.0"
+description = "Littlo: owned invoice-extraction models on open-weight bases (public data only)"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=3.0",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "huggingface_hub>=0.25",
+    "zss>=1.2.0",
+    "tokenizers>=0.23.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+api = ["anthropic>=0.40", "boto3>=1.35", "google-genai>=1.0"]
+gpu = ["vllm"]
+train = ["unsloth", "trl", "peft", "bitsandbytes", "accelerate"]
+# Qwen3.5 gated-delta-rule kernels; separate extra so `--extra train` syncs are unchanged
+fla = ["flash-linear-attention==0.6.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["oi"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+# Explicit rule set so results do not depend on a user-level ruff config on the laptop vs CI/instances.
+select = ["E", "F", "I", "UP", "B"]
+# E501 ignored: the "why" comments are deliberately written as long prose lines; `ruff format` handles code wrapping.
+ignore = ["E501"]

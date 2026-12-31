@@ -1,0 +1,283 @@
+{
+  "agent": "baselines",
+  "config": {
+    "arm": "gemini_4_argon",
+    "json_mode": false,
+    "limit": null,
+    "max_output_tokens": 16384,
+    "n_docs": 1400,
+    "prompt_version": "e19_frontier_prompt_v1",
+    "shot_ids": [
+      "Template20_Instance179",
+      "Template15_Instance167",
+      "Template36_Instance119"
+    ],
+    "shot_seed": 20261130,
+    "shots": 3,
+    "shots_version": "e19_shots_v1",
+    "split": "dev",
+    "temperature": 0.0,
+    "thinking_level": null
+  },
+  "costs": {
+    "batch_price_in_per_m": 2.0,
+    "batch_price_out_per_m": 10.0,
+    "bucket": "[removed: internal budget]",
+    "in_tokens": 2088964,
+    "out_tokens": 246202,
+    "price_in_per_m": 4.0,
+    "price_out_per_m": 20.0,
+    "price_retrieved": "2026-12-13",
+    "price_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "serving_setup": "api",
+    "usd_per_1k_docs": 9.48564,
+    "usd_per_1k_docs_batch_price": 4.74282,
+    "usd_total": 13.279896
+  },
+  "data_revision": "FATURA2 official (Zenodo 10371464) content-sha256 d27ad89d1cfcc2954b96fa3451122be25e6097362845fbb258ce535820e2359c; split fatura_official_v1 sha256 92d70955820e81e1c86db169dfaed71965cddac707de04ce6973cf01ce575b32; input oi.data.fatura.render_text (rows)",
+  "git_sha": "6484271069b67e1180cdfccc8ab1c6c17256b966",
+  "hardware": {
+    "location": "global",
+    "type": "API"
+  },
+  "metric_versions": {
+    "f1_fatura": "f1_fatura_v1",
+    "normalize": "norm_fatura_v1",
+    "parse": "parse_e11_v1",
+    "template_stats": "fatura_template_stats_v1"
+  },
+  "metrics": {
+    "counts": {
+      "fn": 558,
+      "fp": 558,
+      "tp": 12041
+    },
+    "f1": {
+      "ci95_doc": [
+        0.9529578756430411,
+        0.9584356096212655
+      ],
+      "ci95_template_bootstrap": [
+        0.9184507042253521,
+        0.9863615957671555
+      ],
+      "n_templates": 7,
+      "template_t": {
+        "ci95": [
+          0.906745359104423,
+          1.0069234720644082
+        ],
+        "df": 6,
+        "mean": 0.9568344155844156,
+        "n_templates": 7,
+        "t975": 2.447
+      },
+      "value": 0.955710770696087
+    },
+    "json_parsed": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "rule": "parse_e11_v1",
+      "value": 1.0
+    },
+    "json_valid": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "rule": "json_valid_v1 on think-stripped text",
+      "value": 1.0
+    },
+    "metric_status": "confirmed (ADR-040)",
+    "metric_versions": {
+      "f1_fatura": "f1_fatura_v1",
+      "normalize": "norm_fatura_v1",
+      "parse": "parse_e11_v1",
+      "template_stats": "fatura_template_stats_v1"
+    },
+    "n_docs": 1400,
+    "per_template_f1": {
+      "Template12": 1.0,
+      "Template2": 0.9,
+      "Template24": 1.0,
+      "Template39": 1.0,
+      "Template4": 0.88875,
+      "Template48": 0.9090909090909091,
+      "Template7": 1.0
+    },
+    "slices_field": {
+      "amount_discount": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 600,
+        "n_templates": 3,
+        "readable": true,
+        "tp": 600
+      },
+      "amount_due": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 200,
+        "n_gold": 0,
+        "n_templates": 0,
+        "readable": false,
+        "tp": 0
+      },
+      "amount_subtotal": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1399,
+        "n_templates": 7,
+        "readable": true,
+        "tp": 1399
+      },
+      "amount_tax": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 400,
+        "n_templates": 2,
+        "readable": true,
+        "tp": 400
+      },
+      "amount_total": {
+        "f1": 0.8888888888888888,
+        "fn": 200,
+        "fp": 0,
+        "n_gold": 1000,
+        "n_templates": 5,
+        "readable": true,
+        "tp": 800
+      },
+      "bill_to": {
+        "f1": 0.1981981981981982,
+        "fn": 178,
+        "fp": 0,
+        "n_gold": 200,
+        "n_templates": 1,
+        "readable": false,
+        "tp": 22
+      },
+      "buyer": {
+        "f1": 0.9309542280837859,
+        "fn": 0,
+        "fp": 178,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "date_due": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1000,
+        "n_templates": 5,
+        "readable": true,
+        "tp": 1000
+      },
+      "date_issue": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1400,
+        "n_templates": 7,
+        "readable": true,
+        "tp": 1400
+      },
+      "document_id": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "gst": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 600,
+        "n_templates": 3,
+        "readable": true,
+        "tp": 600
+      },
+      "gstin": {
+        "f1": 0.18181818181818182,
+        "fn": 180,
+        "fp": 0,
+        "n_gold": 200,
+        "n_templates": 1,
+        "readable": false,
+        "tp": 20
+      },
+      "gstin_seller": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 180,
+        "n_gold": 0,
+        "n_templates": 0,
+        "readable": false,
+        "tp": 0
+      },
+      "seller_address": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "seller_email": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 600,
+        "n_templates": 3,
+        "readable": true,
+        "tp": 600
+      },
+      "seller_name": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 1200,
+        "n_templates": 6,
+        "readable": true,
+        "tp": 1200
+      },
+      "seller_site": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n_gold": 400,
+        "n_templates": 2,
+        "readable": true,
+        "tp": 400
+      }
+    }
+  },
+  "models": {
+    "label": "Gemini 4 Argon (Vertex, global)",
+    "model_id": "gemini-4-argon",
+    "provider": "vertex"
+  },
+  "outputs": "runs/outputs/E19-baselines-gemini4argon-3shot-dev-20261213-1421",
+  "run_id": "E19-baselines-gemini4argon-3shot-dev-20261213-1421",
+  "timings": {
+    "latency_per_call": {
+      "n": 1400,
+      "p50_s": 4.287267291500029,
+      "p95_s": 7.321941868100473
+    },
+    "note": "per-call latency under concurrency, API provider (not batch-size-1 hardware latency)",
+    "wall_s": 1156.3417417079982,
+    "workers": 6
+  }
+}

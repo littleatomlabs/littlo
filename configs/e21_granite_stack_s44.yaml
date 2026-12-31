@@ -1,0 +1,21 @@
+# E21 (prereg/E21-fatura2-base-swap.yaml arms.stack, frozen on main 38c5894): base granite, seed 44.
+# The E19 recipe (configs/e19_a_g1_s43.yaml) UNCHANGED except base_model, revision and target_modules (the same regex as E16 granite).
+# 3 epochs fixed (decided before E21); max_len 2048 (longest train sequence 565-681 tokens across bases).
+name: e21-granite-stack-s44
+run_tag: e21-granite-stack-s44
+dataset: fatura
+base_model: ibm-granite/granite-4.2-8b
+revision: a7042144125ce5ae64f89610e8289647fc000b9a
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lr: 0.0001
+epochs: 3
+batch_size: 1
+grad_accum: 16
+save_steps: 50
+max_len: 2048
+target_only_logits: true
+save_epoch_adapters: false
+seed: 44
+target_modules: .*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)

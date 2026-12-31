@@ -1,0 +1,232 @@
+{
+ "Makefile": {
+  "export:makefile_oi_data_dir": 1
+ },
+ "oi/datalayer/infer_d.py": {
+  "F8:tool_name": 2
+ },
+ "oi/e01/providers.py": {
+  "F7:gcp_project": 1,
+  "F8:other_project_comment": 1
+ },
+ "oi/e19/run_api.py": {
+  "F7/F8:aws_profile_default": 1
+ },
+ "oi/e21/gate.py": {
+  "F7:instance_id": 2
+ },
+ "oi/e21/slice_guard.py": {
+  "F7:instance_id": 5
+ },
+ "oi/e22/configs.py": {
+  "F6:bucket": 1
+ },
+ "oi/e44/score.py": {
+  "r029:ledger_row_id_dev": 1,
+  "r029:ledger_row_id_test": 1
+ },
+ "oi/train/infer_docile.py": {
+  "F8:tool_name": 1
+ },
+ "ops/aws/oi-aws.sh": {
+  "F7/F8:aws_profile_default": 1,
+  "F7:key_pair_name": 1,
+  "F8:private_file_adr": 2,
+  "F8:private_file_name": 2,
+  "F8:private_file_reason": 1,
+  "F8:script_origin": 1
+ },
+ "prereg/E19-fatura2-frontier.yaml": {
+  "F7:gcp_project": 1,
+  "lead:removed_budget": 7
+ },
+ "prereg/E19-frontier-gemini-test-selection.yaml": {
+  "lead:budget_words_cut": 2,
+  "lead:removed_budget": 1
+ },
+ "prereg/E19-frontier-sonnet-test-selection.yaml": {
+  "lead:budget_words_cut": 1,
+  "lead:removed_budget": 1
+ },
+ "prereg/E19-g1-test-selection.yaml": {
+  "F6:bucket": 3,
+  "F7:instance_id": 1,
+  "lead:removed_budget": 1
+ },
+ "prereg/E21-fatura2-base-swap.yaml": {
+  "F8:tool_name": 3,
+  "lead:removed_approval": 1,
+  "lead:removed_budget": 3
+ },
+ "prereg/E22-fatura2-swap-replication.yaml": {
+  "F8:tool_name": 2,
+  "lead:removed_approval": 1,
+  "lead:removed_budget": 3
+ },
+ "runs/manifests/E19-baselines-claudesonnet55-0shot-dev-20261211-1333.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-claudesonnet55-3shot-dev-20261211-1333.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-claudesonnet55-3shot-dev-smoke-20261211-1332.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-claudesonnet55-3shot-test-20261211-1412.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-gemini4argon-3shot-dev-20261213-1421.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-gemini4argon-3shot-dev-smoke-20261213-1322.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-gemini4hydrogen-3shot-dev-20261213-1323.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-gemini4hydrogen-3shot-dev-smoke-20261213-1322.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-baselines-gemini4hydrogen-3shot-test-20261213-1446.json": {
+  "lead:removed_budget": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s42-ep1-dev-20261211-1142.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s42-ep2-dev-20261211-1145.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s42-ep3-dev-20261211-1148.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s43-dev-20261211-1457.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s44-dev-20261211-1801.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s45-dev-20261211-1520.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-g1-s46-dev-20261211-1516.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E19-train-e19-a-v1-f-test-20261211-1854.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-b-raw-3shot-dev-20261212-0744.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-granite-raw-3shot-dev-20261212-0753.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-granite-stack-d-test-20261213-0308.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-granite-stack-s42-dev-20261212-1130.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-granite-stack-s43-dev-20261212-1159.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-granite-stack-s44-dev-20261212-1528.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-olmo-raw-3shot-dev-20261212-0741.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E21-loop-e21-olmo-stack-d-test-20261213-0321.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-granite-stack-s45-dev-20261213-1243.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-granite-stack-s46-dev-20261213-1622.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-phi4-raw-3shot-dev-20261213-0850.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-phi4-stack-d-test-20261213-1657.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-phi4-stack-s42-dev-20261213-1207.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-phi4-stack-s43-dev-20261213-1209.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E22-loop-e22-phi4-stack-s44-dev-20261213-1210.json": {
+  "F6:bucket": 1,
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-a-v1-f-gguf-q4_k_m-dev-20261216-1607.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-a-v1-f-gguf-q8_0-dev-20261216-1548.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-a-v1-f-merged-bf16-dev-20261216-1537.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-e22-phi4-stack-d-gguf-q4_k_m-dev-20261217-0332.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-e22-phi4-stack-d-gguf-q8_0-dev-20261217-0310.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-e22-phi4-stack-d-merged-bf16-dev-20261217-0250.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-granite-stack-d-gguf-q4_k_m-dev-20261216-1654.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-granite-stack-d-gguf-q8_0-dev-20261216-1638.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E25-train-granite-stack-d-merged-bf16-dev-20261216-1629.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E44-baselines-e44-qwen9b-raw-0shot-dev-20261225-1455.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/E44-baselines-e44-qwen9b-raw-3shot-dev-20261225-1504.json": {
+  "F7:instance_id": 1
+ },
+ "runs/manifests/corrections/E19-s3-adapter-20261211.json": {
+  "F6:bucket": 14
+ },
+ "scripts/e19_stage_data.sh": {
+  "F7:key_pair_name": 1
+ },
+ "tests/test_fatura_stats.py": {
+  "export:skip_private_manifest_count": 1
+ },
+ "tests/test_launch_my_ip.py": {
+  "F7/F8:aws_profile_default": 1,
+  "F7:key_pair_name": 2,
+  "F7:security_group_id": 1
+ },
+ "tests/test_ssh_rules.py": {
+  "F7:security_group_id": 1,
+  "F8:other_project_tag": 2
+ }
+}

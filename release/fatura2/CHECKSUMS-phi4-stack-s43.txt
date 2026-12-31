@@ -1,0 +1,26 @@
+# CHECKSUMS-phi4-stack-s43.txt — sha256 of every file of the phi-4 adapter e22-phi4-stack-d (run e22-phi4-stack-s43,
+# base microsoft/phi-4 @2db69c1c3e91a05d2c64a3185acfbaf36f744e25), plus its train_summary.json.
+# Release: littleatomlabs/Littlo-Invoice-FATURA2-14B-v1.0. Only two lines below apply to the published repo:
+# adapter_model.safetensors and adapter_config.json, both at its top level. The other files are not published at the
+# top level (the repo's README.md is the model card), and this list does not cover the files under merged/, even where
+# a name repeats. Anyone who downloads, exports or uploads the two adapter files re-hashes them against these lines and
+# stops on any mismatch.
+# Source: hashed on 2026-12-16 from the stored adapter folder named by the run manifests (`s3_adapter`).
+# adapter_model.safetensors and adapter_config.json also match the hashes the test host computed on its own copy,
+# the bytes that served the test pass (manifest runs/manifests/E22-loop-e22-phi4-stack-d-test-20261213-1657.json).
+# Format: hash lines in `sha256sum` format (comment lines start with #). Paths are relative to the adapter folder; bytes
+# are in the comment after each line.
+d8f124753156c3e497b97da6345b66e6220025dbbc841fac774b30f52e4e791a  adapter_model.safetensors
+# 445,688,440 bytes
+2620951dc6916320820cf7e4e6cf1a6212fd75b6b1c96282341865dfc31a1ad4  adapter_config.json
+# 1,134 bytes
+4395b1ecc0e6c52e9b15c756dd9af75cad6a3c8ad883124e37c9223a8611012f  README.md
+# 5,184 bytes (the PEFT-generated stub README)
+fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5  chat_template.jinja
+# 462 bytes
+589dc0f70c1b6b229e5047f26e9ed3aa175800d3508b3a1709957cf0f60602b1  tokenizer.json
+# 7,153,464 bytes
+ea26a3014430c01813a8ed6191a48789c12a4c5337201f83f715a27eb5283a0a  tokenizer_config.json
+# 313 bytes
+61987844ef0abbb3e852da874b9131a6d620b245f9827ffe36270f4350b01845  ../train_summary.json
+# 1,295 bytes

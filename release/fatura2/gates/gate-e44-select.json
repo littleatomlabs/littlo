@@ -1,0 +1,22 @@
+{
+  "schema": "gate_verdict_v1",
+  "experiment": "E44",
+  "gate": "E44-SELECT",
+  "model": "e44-qwen9b-raw-3shot",
+  "verdict": "pass",
+  "rule": "prereg/E44-fatura2-qwen9b-untuned.yaml#selection (higher dev f1_fatura_v1 point estimate; exact tie -> 3-shot)",
+  "note": "selected on dev; not a performance gate (a comparison, published whatever the test score)",
+  "dev": {
+    "0shot_f1": 0.8605348086675888,
+    "3shot_f1": 0.8998151855844756,
+    "chosen_run_id": "E44-baselines-e44-qwen9b-raw-3shot-dev-20261225-1504"
+  },
+  "evidence": [
+    "code/runs/manifests/E44-baselines-e44-qwen9b-raw-0shot-dev-20261225-1455.json",
+    "code/runs/manifests/E44-baselines-e44-qwen9b-raw-3shot-dev-20261225-1504.json",
+    "prereg/E44-fatura2-qwen9b-untuned.yaml"
+  ],
+  "test_run_tag": "e44-qwen9b-raw-3shot-test",
+  "written_by": "baselines",
+  "written": "2026-12-25"
+}

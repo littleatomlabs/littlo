@@ -1,0 +1,137 @@
+{
+ "schema": "ollama_s7_rerun_v1",
+ "about": "The S7 Ollama check (the same 21 dev pages, both legs, the same Modelfiles and GGUFs as the S7 check, under the working name Atomlet (see RENAME-FAMILY.json), the frozen model store) run again on a later Ollama, 20 Dec 2026, to see whether the version changes the template or the text. Each row repeats the cited S7 manifest (Ollama 0.40.22). Counts only; no page text or output is kept here.",
+ "date": "2026-12-20",
+ "ollama_version": "0.40.24",
+ "ollama_binary_sha256": "fa2d4d8231ad786459e705b39893581f44ba337c455890fd4f74571622d13991",
+ "store_digests_unchanged": true,
+ "rows": [
+  {
+   "adapter": "a-v1-f",
+   "quant": "Q4_K_M",
+   "repeats_manifest": "runs/manifests/E25-train-s7-ollama-a-v1-f-q4_k_m-20261217-1319.json",
+   "gguf_sha256": "85ba5e6c8f7d3a8475a8695269194fa6276bd678f2b8675a9eae37080fe92971",
+   "modelfile_sha256": "2096acd8da1cf2e2b6943e2aec39cedb1f4cac8a0cc709e3e02ee662657b843f",
+   "template_source": "gguf_chat_template",
+   "n_docs": 21,
+   "check_pass": true,
+   "n_templated_equal_raw": 21,
+   "n_prompt_ids_equal_s6": 21,
+   "chat_pass": true,
+   "n_chat_equal_generate": 21,
+   "n_chat_equal_raw": 21,
+   "n_output_equal_0_40_22": 21,
+   "n_chat_output_equal_0_40_22": 21,
+   "report_sha256": {
+    "check": "a74470d759903619b6aabeffb4848c34cc6bd5c590329f89643e4037bed71bbf",
+    "chat": "a64b09540e700ab632401806bd65c32bc309678d349fa1c1d0225da9b34bdf47"
+   }
+  },
+  {
+   "adapter": "a-v1-f",
+   "quant": "Q8_0",
+   "repeats_manifest": "runs/manifests/E25-train-s7-ollama-a-v1-f-q8_0-20261217-1325.json",
+   "gguf_sha256": "e86ef06979d99d76de6b47e0de8af7e836f95af34bd8e445dd66e68b04a3710f",
+   "modelfile_sha256": "d15c792cd41fb8b82c1458aa333df9d77579f75568bb152495e473215053391f",
+   "template_source": "gguf_chat_template",
+   "n_docs": 21,
+   "check_pass": true,
+   "n_templated_equal_raw": 21,
+   "n_prompt_ids_equal_s6": 21,
+   "chat_pass": true,
+   "n_chat_equal_generate": 21,
+   "n_chat_equal_raw": 21,
+   "n_output_equal_0_40_22": 21,
+   "n_chat_output_equal_0_40_22": 21,
+   "report_sha256": {
+    "check": "04dfbafbf13c8fbb46aa942938a8828975d97df5a2b37939cd53031b002a1439",
+    "chat": "64f4cb9124ffa1a503a4a5e10542f1c738cc2c29a82b916712882788cd71e01e"
+   }
+  },
+  {
+   "adapter": "granite-stack-d",
+   "quant": "Q4_K_M",
+   "repeats_manifest": "runs/manifests/E25-train-s7-ollama-granite-stack-d-q4_k_m-20261217-1333.json",
+   "gguf_sha256": "be9a72b019332d00706ca7a25eb6a2a024f8af719c4a73855521acfae96cd873",
+   "modelfile_sha256": "4c57f883f1cce5e25bf65da6aecf14a8f63507f922a798a9c4b52509990fe496",
+   "template_source": "gguf_chat_template",
+   "n_docs": 21,
+   "check_pass": true,
+   "n_templated_equal_raw": 21,
+   "n_prompt_ids_equal_s6": 21,
+   "chat_pass": true,
+   "n_chat_equal_generate": 21,
+   "n_chat_equal_raw": 21,
+   "n_output_equal_0_40_22": 21,
+   "n_chat_output_equal_0_40_22": 21,
+   "report_sha256": {
+    "check": "1432148359a6539195cc06f3b29b28bccbc43deee83ff8610580cb9d1e3384dd",
+    "chat": "ca4bdcf156633343de70103f4e6e57d5f5a877a0e93554c7808bcb629bfbfc01"
+   }
+  },
+  {
+   "adapter": "granite-stack-d",
+   "quant": "Q8_0",
+   "repeats_manifest": "runs/manifests/E25-train-s7-ollama-granite-stack-d-q8_0-20261217-1338.json",
+   "gguf_sha256": "96f29b22831e0284c443e1a55b13bd9d62e13c5a755fc612063f629832498c59",
+   "modelfile_sha256": "eb035587749989fedaf94e0c1ff1815ba06baae0bef3405db9e0724f8141f321",
+   "template_source": "gguf_chat_template",
+   "n_docs": 21,
+   "check_pass": true,
+   "n_templated_equal_raw": 21,
+   "n_prompt_ids_equal_s6": 21,
+   "chat_pass": true,
+   "n_chat_equal_generate": 21,
+   "n_chat_equal_raw": 21,
+   "n_output_equal_0_40_22": 21,
+   "n_chat_output_equal_0_40_22": 21,
+   "report_sha256": {
+    "check": "4741b0ebccf01943f23c43f042c858bd8388cfe0b69d9bc25dadb246ec117b26",
+    "chat": "d590df3e4b66f05ec7e232b5a191def3b80c76413e19de542a1d6494f556160f"
+   }
+  },
+  {
+   "adapter": "e22-phi4-stack-d",
+   "quant": "Q4_K_M",
+   "repeats_manifest": "runs/manifests/E25-train-s7-ollama-e22-phi4-stack-d-q4_k_m-20261217-1345.json",
+   "gguf_sha256": "e0f3d4e079ae1e208a634d3b6d91a7696a15a97746f3220f775a256f1e0fa21e",
+   "modelfile_sha256": "886861e83f3b8edfb75ee2c4ffed99799d849fbc1126d95c312e5d5a5a105604",
+   "template_source": "go_template",
+   "n_docs": 21,
+   "check_pass": true,
+   "n_templated_equal_raw": 21,
+   "n_prompt_ids_equal_s6": 21,
+   "chat_pass": true,
+   "n_chat_equal_generate": 21,
+   "n_chat_equal_raw": 21,
+   "n_output_equal_0_40_22": 21,
+   "n_chat_output_equal_0_40_22": 21,
+   "report_sha256": {
+    "check": "d38f3af507d73182868ad8b0808fa4470929d48771476cdcbac8572c935c6e92",
+    "chat": "7aaf292d1e01e97c97e601e470d6262530d0f7077164356a3ea978263700e72f"
+   }
+  },
+  {
+   "adapter": "e22-phi4-stack-d",
+   "quant": "Q8_0",
+   "repeats_manifest": "runs/manifests/E25-train-s7-ollama-e22-phi4-stack-d-q8_0-20261217-1353.json",
+   "gguf_sha256": "912a38fcfdb7c7e0a6d6c2896fc7ade1878084a41af16d27d1e936618232edbd",
+   "modelfile_sha256": "f4586d572bc2d89772fd209d5bc61cddd1fd5de2a6dbf6331760d0ade253744f",
+   "template_source": "go_template",
+   "n_docs": 21,
+   "check_pass": true,
+   "n_templated_equal_raw": 21,
+   "n_prompt_ids_equal_s6": 21,
+   "chat_pass": true,
+   "n_chat_equal_generate": 21,
+   "n_chat_equal_raw": 21,
+   "n_output_equal_0_40_22": 21,
+   "n_chat_output_equal_0_40_22": 21,
+   "report_sha256": {
+    "check": "5b19d1569437d4ff367c542be7bb99f938948617be1e16b1cd4b6556e30ec102",
+    "chat": "976f7873f8d23e86805a1ea853dfa5a7734fc6683895bf2665defb2a19459318"
+   }
+  }
+ ],
+ "pass": true
+}

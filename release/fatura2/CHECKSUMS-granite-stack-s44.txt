@@ -1,0 +1,24 @@
+# CHECKSUMS-granite-stack-s44.txt — sha256 of every file of the granite-stack-d adapter (run e21-granite-stack-s44,
+# base ibm-granite/granite-4.2-8b @a7042144125ce5ae64f89610e8289647fc000b9a), plus its train_summary.json.
+# Release: littleatomlabs/Littlo-Invoice-FATURA2-8B-v1.0. Only two lines below apply to the published repo:
+# adapter_model.safetensors and adapter_config.json, both at its top level. The other files are not published at the
+# top level (the repo's README.md is the model card), and this list does not cover the files under merged/, even where
+# a name repeats. Anyone who downloads, exports or uploads the two adapter files re-hashes them against these lines and
+# stops on any mismatch.
+# Source: hashed on 2026-12-13 from the stored adapter folder named by the run manifests (`s3_adapter`).
+# Format: hash lines in `sha256sum` format (comment lines start with #). Paths are relative to the adapter folder; bytes
+# are in the comment after each line.
+5905959fd7de74cdccd67b3b7a508d991f4003b022cf3220eeb4e347b233110d  adapter_model.safetensors
+# 395,912,984 bytes
+c13374a5e2c1453bb4953eff86d548ae13ad0d79c6b1fff9c32caffb9decab58  adapter_config.json
+# 1,161 bytes
+a915a7dcdc68d899a938dbb247373b2ace3c6ef2a2762eb3e5d5f886f53aa343  README.md
+# 5,206 bytes (the PEFT-generated stub README)
+f0ba43f79b3cabca5e5a7584c77aec92f49feae45cdf7779c87d9fc54cd90258  chat_template.jinja
+# 9,013 bytes
+883975314d58743726347caaf2c32ac89afd5ad57222cffbc4f052f2ab27b2d7  tokenizer.json
+# 7,153,414 bytes
+3644bcffbf4f28facb97e7f05c69a4b11e13ce9dbcb514bfbc255522309d0468  tokenizer_config.json
+# 400 bytes
+45bc7420581f8c94b2cb35412994d1dacb2c36a7e7ff03a75dd1fbe8fc90dd90  ../train_summary.json
+# 1,270 bytes

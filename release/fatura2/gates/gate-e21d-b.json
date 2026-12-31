@@ -1,0 +1,40 @@
+{
+ "schema": "gate_verdict_v1",
+ "experiment": "E21",
+ "gate": "E21-D",
+ "model": "e21-b-stack-d",
+ "verdict": "fail",
+ "rule": "prereg/E21-fatura2-base-swap.yaml#gates.E21-D",
+ "evidence": [
+  "<project>/experiments/E21-fatura2-base-swap/gates/e21d-b.json"
+ ],
+ "stack_d_seed": 44,
+ "stack_d": {
+  "run_tag": "e21-b-stack-s44-dev",
+  "sha256": "551a4ab2e229098a9c899b4d5b1c10f0c064726f2c4e9c6dba37d91678ca7b6d",
+  "adapter": "<host-home>/oi/ckpt/e21-b-stack-s44/adapter",
+  "s3_adapter": "s3://<private-bucket>/loop/e21-b-stack-s44/adapter/"
+ },
+ "inputs": {
+  "42": {
+   "run_tag": "e21-b-stack-s42-dev",
+   "sha256": "4b7a172cd6fd9a50fa9870a33f8666c54102d304405f41f7e2db6e1c9675e390",
+   "s3_adapter": "s3://<private-bucket>/loop/e21-b-stack-s42/adapter/"
+  },
+  "43": {
+   "run_tag": "e21-b-stack-s43-dev",
+   "sha256": "719e4732d05084921e26a89f80bd5a94cf5d27fabce21ab1535620d7b9d223af",
+   "s3_adapter": "s3://<private-bucket>/loop/e21-b-stack-s43/adapter/"
+  },
+  "44": {
+   "run_tag": "e21-b-stack-s44-dev",
+   "sha256": "551a4ab2e229098a9c899b4d5b1c10f0c064726f2c4e9c6dba37d91678ca7b6d",
+   "s3_adapter": "s3://<private-bucket>/loop/e21-b-stack-s44/adapter/"
+  },
+  "raw": {
+   "run_tag": "e21-b-raw-3shot-dev",
+   "sha256": "8490259dae25b88d59c1cfbb6fd9061b7c30fd5d69aa80a8e187307df4499397",
+   "s3_adapter": ""
+  }
+ }
+}

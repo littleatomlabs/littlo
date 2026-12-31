@@ -1,0 +1,21 @@
+# E19 (pre-registered seed runs): seed 44 of the chosen cell g1-ep3. The epoch pick
+# (E19 grid selection, 2026-12-11) kept ep3: neither ep1 nor ep2 had a paired template
+# t-interval lower bound > 0 against ep3. So this is configs/e19_a_g1_s42.yaml with seed and run_tag changed and
+# save_epoch_adapters false (only the final, 3-epoch adapter is scored).
+name: e19-a-g1-s44
+run_tag: e19-a-g1-s44
+dataset: fatura
+base_model: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lr: 0.0001
+epochs: 3
+batch_size: 1
+grad_accum: 16
+save_steps: 50
+max_len: 2048
+target_only_logits: true
+save_epoch_adapters: false
+seed: 44

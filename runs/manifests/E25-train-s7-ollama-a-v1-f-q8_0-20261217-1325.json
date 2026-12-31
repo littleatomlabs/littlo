@@ -1,0 +1,89 @@
+{
+  "run_id": "E25-train-s7-ollama-a-v1-f-q8_0-20261217-1325",
+  "agent": "train",
+  "experiment": "E25",
+  "kind": "ollama_check",
+  "summary": "S7: the GGUF served by Ollama gives the same output as llama.cpp on the 21 pre-check dev docs, with thinking off S11 re-run (n134) on the frozen Modelfiles; supersedes E25-train-s7-ollama-a-v1-f-q8_0-20261217-1047.",
+  "pass": true,
+  "artefact": {
+    "adapter": "a-v1-f",
+    "quant": "Q8_0",
+    "ollama_model": "littleatomlabs/atomlet-invoice-fatura2-9b:q8_0",
+    "gguf_file": "Atomlet-Invoice-FATURA2-9B-v1.0-Q8_0.gguf",
+    "gguf_sha256": "e86ef06979d99d76de6b47e0de8af7e836f95af34bd8e445dd66e68b04a3710f",
+    "modelfile_sha256": "d15c792cd41fb8b82c1458aa333df9d77579f75568bb152495e473215053391f",
+    "gate_manifest": "runs/manifests/E25-train-a-v1-f-gguf-q8_0-dev-20261216-1548.json",
+    "modelfile_tested": {
+      "path": "release/fatura2/ollama/Modelfile-9B-Q8_0",
+      "git_sha": "bff062237eb66ed6dd0fe1934b404e5221a5e215",
+      "sha256": "d15c792cd41fb8b82c1458aa333df9d77579f75568bb152495e473215053391f",
+      "note": "the frozen Modelfile, byte-equal to the one shipped at the S11 text freeze"
+    }
+  },
+  "ollama": {
+    "version": "0.40.22",
+    "template_source": "gguf_chat_template",
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ],
+    "show_details": {
+      "parent_model": "Atomlet-Invoice-FATURA2-9B-v1.0-Q8_0.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "9.0B",
+      "quantization_level": "Q8_0",
+      "runner": "llamacpp"
+    },
+    "think": false
+  },
+  "n_docs": 21,
+  "legs": {
+    "generate": {
+      "git_sha": "bff062237eb66ed6dd0fe1934b404e5221a5e215",
+      "schema": "e25_ollama_check_v4",
+      "report": "s11/ollama/check-a-v1-f-q8_0.json",
+      "report_sha256": "8eb0f281111237b7774b2dc860763a4ad5a4984857b75ce6d647d198a7f8b326",
+      "pass": true,
+      "pass_rule": "21 docs; templated == raw (same machine) on every doc; prompt IDs == S6 wherever context is returned",
+      "n_raw_equal": 21,
+      "prompt_ids_equal_s6": 21,
+      "n_context_returned": 21,
+      "vs_s6_cuda": {
+        "n_templated_equal_s6": 21,
+        "n_raw_equal_s6": 21
+      },
+      "started_ist": "2026-12-17 13:25",
+      "ended_ist": "2026-12-17 13:30",
+      "ended_utc": "2026-12-17T08:00:33+00:00"
+    },
+    "chat": {
+      "git_sha": "bff062237eb66ed6dd0fe1934b404e5221a5e215",
+      "schema": "e25_ollama_chatcheck_v1",
+      "report": "s11/ollama/chat-a-v1-f-q8_0.json",
+      "report_sha256": "7f5f3f777564aa5e9cf83322cbae7a141af88e2cf5b420d59486395b4c92cc59",
+      "pass": true,
+      "compare_report_pass": true,
+      "n_chat_equal_generate": 21,
+      "n_chat_equal_raw": 21,
+      "started_ist": "2026-12-17 13:30",
+      "ended_ist": "2026-12-17 13:33",
+      "ended_utc": "2026-12-17T08:03:08+00:00"
+    }
+  },
+  "hardware": {
+    "host": "laptop",
+    "chip": "Apple M5 Max",
+    "backend": "Metal (Ollama llamacpp runner)"
+  },
+  "costs": {
+    "usd": 0.0,
+    "note": "local run; no cloud spend"
+  },
+  "reports_note": "Both reports stay in the project's private E25 folder (per page: sha256s, lengths and equality flags of the outputs; no output text). Their sha256 is recorded here.",
+  "supersedes": "E25-train-s7-ollama-a-v1-f-q8_0-20261217-1047"
+}
